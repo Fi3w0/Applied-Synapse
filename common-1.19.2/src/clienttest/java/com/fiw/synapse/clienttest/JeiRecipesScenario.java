@@ -1,0 +1,40 @@
+package com.fiw.synapse.clienttest;
+
+import java.util.List;
+
+import com.fiw.synapse.AppliedSynapse;
+import com.fiw.synapse.gametest.Loader;
+
+import net.minecraft.core.Registry;
+import net.minecraft.world.item.ItemStack;
+
+/** A picture of every crafting recipe of this mod as JEI shows it, to look at the costs side by side. */
+final class JeiRecipesScenario implements ClientScenario {
+	@Override
+	public String name() {
+		return "jei_recipes";
+	}
+
+	/** Needs {@code CLIENTTEST_ARGS=-Paddons=jei,mezzconfig}. */
+	@Override
+	public boolean inAll() {
+		return false;
+	}
+
+	@Override
+	public void run(TestClient test) {
+		test.check(Loader.loaded("jei"), "run with CLIENTTEST_ARGS=-Paddons=jei,mezzconfig");
+		test.waitClient("JEI", JeiView::ready);
+		List<ItemStack> crafted = test.client(() -> Registry.ITEM.stream()
+				.filter(item -> Registry.ITEM.getKey(item).getNamespace().equals(AppliedSynapse.MOD_ID))
+				.map(ItemStack::new).filter(stack -> JeiView.making(stack) > 0).toList());
+		test.check(crafted.size() >= 30, "JEI shows only " + crafted.size() + " of our recipes");
+		test.input.move(1, 1);
+		for (ItemStack stack : crafted) {
+			test.client(() -> JeiView.showMaking(stack));
+			test.waitTicks(4);
+			test.screenshot(Registry.ITEM.getKey(stack.getItem()).getPath());
+		}
+		test.client(() -> test.minecraft.setScreen(null));
+	}
+}

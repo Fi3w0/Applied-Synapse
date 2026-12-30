@@ -1,0 +1,6 @@
+{
+  "loader": "applied_synapse:plane",
+  "front": "applied_synapse:part/harvesting_plane_on",
+  "sides": "ae2:part/plane_sides",
+  "back": "ae2:part/transition_plane_back"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:advanced_card",
+    "ae2:engineering_processor",
+    "minecraft:firework_rocket",
+    "minecraft:phantom_membrane"
+  ],
+  "result": {
+    "id": "applied_synapse:rocket_supply_card"
+  }
+}

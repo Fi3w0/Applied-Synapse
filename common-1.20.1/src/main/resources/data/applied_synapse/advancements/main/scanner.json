@@ -1,0 +1,33 @@
+{
+  "parent": "applied_synapse:main/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:network_scanner"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:network_scanner"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.scanner.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.scanner.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

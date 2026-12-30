@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:raw_gold",
+    {
+      "id": "#c:gold_raw_materials",
+      "required": false
+    },
+    {
+      "id": "#c:raw_gold_ores",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "applied_synapse:block/me_crafting_queue_on",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "applied_synapse:block/me_crafting_queue_on"
+    },
+    "detail": {
+      "parent": "applied_synapse:block/me_crafting_queue_jobs"
+    }
+  }
+}

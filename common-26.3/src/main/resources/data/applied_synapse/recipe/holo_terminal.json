@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QTQ",
+    "IEI",
+    "IFI"
+  ],
+  "key": {
+    "Q": "ae2:quartz_glass",
+    "T": "ae2:terminal",
+    "I": "#c:ingots/iron",
+    "E": "ae2:engineering_processor",
+    "F": "ae2:fluix_pearl"
+  },
+  "result": {
+    "id": "applied_synapse:holo_terminal",
+    "count": 1
+  }
+}

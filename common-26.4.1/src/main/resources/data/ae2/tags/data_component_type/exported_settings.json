@@ -1,0 +1,8 @@
+{
+  "values": [
+    "applied_synapse:exported_analog_bounds",
+    "applied_synapse:exported_priority_bound",
+    "applied_synapse:exported_stock_rules",
+    "applied_synapse:exported_watchdog_seconds"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_annihilation_plane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:annihilation_plane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "applied_synapse:harvesting_plane"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_annihilation_plane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "applied_synapse:harvesting_plane"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+    DataVersion: 4790,
+    size: [5, 2, 3],
+    data: [
+        {pos: [0, 0, 0], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [0, 0, 1], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [0, 0, 2], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [1, 0, 0], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [1, 0, 1], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [1, 0, 2], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [2, 0, 0], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [2, 0, 1], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [2, 0, 2], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [3, 0, 0], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [3, 0, 1], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [3, 0, 2], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [4, 0, 0], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [4, 0, 1], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [4, 0, 2], state: "minecraft:grass_block{snowy:false}"},
+        {pos: [0, 1, 2], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:cyan_glass_cable", visual: {channelsEast: 3, channelsWest: 3, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [1, 1, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:purple_glass_cable", visual: {channelsEast: 2, connections: ["east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", south: {config: [{"#": 0L, "#t": "ae2:i", id: "minecraft:oak_sapling"}], fuzzy_mode: "IGNORE_ALL", gn: {p: -1}, id: "ae2:formation_plane", place_block: "YES", priority: 0, upgrades: [], visual: {missingChannel: 0b, powered: 1b}}, visual: {}}},
+        {pos: [1, 1, 1], state: "minecraft:oak_sapling{stage:0}"},
+        {pos: [1, 1, 2], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:cyan_glass_cable", visual: {channelsEast: 3, channelsWest: 3, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", north: {gn: {p: -1}, id: "applied_synapse:harvesting_plane", tree: [], upgrades: [{Slot: 0, count: 1, id: "applied_synapse:tree_feller_module"}, {Slot: 1, count: 1, id: "ae2:speed_card"}, {Slot: 2, count: 1, id: "ae2:speed_card"}, {Slot: 3, count: 1, id: "ae2:speed_card"}, {Slot: 4, count: 1, id: "ae2:speed_card"}], visual: {missingChannel: 0b, powered: 1b}}, visual: {}}},
+        {pos: [2, 1, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:purple_glass_cable", visual: {channelsEast: 2, channelsWest: 2, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [2, 1, 1], state: "ae2:growth_accelerator{facing:east,powered:true}", nbt: {components: {}, id: "ae2:growth_accelerator", internalCurrentPower: 0.0d, proxy: {p: -1}, visual: {}}},
+        {pos: [2, 1, 2], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:cyan_glass_cable", visual: {channelsEast: 3, channelsWest: 3, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [3, 1, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:purple_glass_cable", visual: {channelsEast: 2, channelsSouth: 2, channelsWest: 2, connections: ["south", "west", "east"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [3, 1, 1], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:cyan_glass_cable", visual: {channelsSouth: 3, channelsWest: 3, connections: ["south", "west"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", north: {gn: {p: -1}, id: "ae2:quartz_fiber", outer: {p: -1}, visual: {missingChannel: 0b, powered: 1b}}, visual: {}}},
+        {pos: [3, 1, 2], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:cyan_glass_cable", visual: {channelsNorth: 3, channelsWest: 3, connections: ["north", "west"], missingChannel: 0b, powered: 1b}}, components: {}, east: {config: [{"#": 0L, "#t": "ae2:i", id: "minecraft:oak_sapling"}], craft_only: "NO", fuzzy_mode: "IGNORE_ALL", gn: {p: -1}, id: "ae2:export_bus", nextSlot: 0, redstone_controlled: "IGNORE", scheduling_mode: "DEFAULT", upgrades: [], visual: {missingChannel: 0b, powered: 1b}}, hasRedstone: 1, id: "ae2:cable_bus", visual: {}}},
+        {pos: [4, 1, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:purple_glass_cable", visual: {channelsSouth: 2, channelsWest: 2, connections: ["south", "west"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [4, 1, 1], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:purple_glass_cable", visual: {channelsNorth: 2, channelsSouth: 2, connections: ["north", "south"], missingChannel: 0b, powered: 1b}}, components: {}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [4, 1, 2], state: "ae2:interface", nbt: {components: {}, fuzzy_mode: "IGNORE_ALL", id: "ae2:interface", priority: 0, proxy: {p: -1}, upgrades: [], visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "minecraft:grass_block{snowy:false}",
+        "minecraft:oak_sapling{stage:0}",
+        "ae2:cable_bus{light_level:0,waterlogged:false}",
+        "ae2:growth_accelerator{facing:east,powered:true}",
+        "ae2:interface"
+    ]
+}

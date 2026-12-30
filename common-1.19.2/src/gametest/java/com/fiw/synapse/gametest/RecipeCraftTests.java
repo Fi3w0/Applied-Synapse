@@ -1,0 +1,84 @@
+package com.fiw.synapse.gametest;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.world.item.crafting.Recipe;
+
+import com.fiw.synapse.AppliedSynapse;
+
+import net.minecraft.core.Registry;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+
+/** Puts the ingredients of every recipe of the mod in a crafting grid, as a player would. */
+final class RecipeCraftTests {
+	private RecipeCraftTests() {
+	}
+
+	/** Each recipe makes its own item with every accepted ingredient, and no other loaded recipe wants the same grid. */
+	static void everyRecipeCraftsItsItem(GameTestHelper helper) {
+		List<String> problems = new ArrayList<>();
+		var level = helper.getLevel();
+		var manager = level.getServer().getRecipeManager();
+		int crafted = 0;
+		for (Recipe<?> holder : manager.getRecipes()) {
+			var id = holder.getId();
+			if (!id.getNamespace().equals(AppliedSynapse.MOD_ID) || holder.isSpecial()
+					|| !(holder instanceof CraftingRecipe recipe)) {
+				continue;
+			}
+			crafted++;
+			for (CraftingContainer grid : grids(recipe)) {
+				List<String> matching = manager.getRecipes().stream()
+						.filter(other -> other instanceof CraftingRecipe crafting && crafting.matches(grid, level))
+						.map(other -> other.getId().toString()).toList();
+				if (!matching.equals(List.of(id.toString()))) {
+					problems.add(id.getPath() + " with " + TestCompat.items(grid) + " matches " + matching);
+				}
+				ItemStack made = manager.getRecipeFor(RecipeType.CRAFTING, grid, level)
+						.map(found -> found.assemble(grid)).orElse(ItemStack.EMPTY);
+				if (!Registry.ITEM.getKey(made.getItem()).equals(id)) {
+					problems.add(id.getPath() + " with " + TestCompat.items(grid) + " makes " + made);
+				}
+			}
+		}
+		TestCompat.check(crafted > 30, "only " + crafted + " recipes tried");
+		TestCompat.check(problems.isEmpty(), String.join("; ", problems));
+		helper.succeed();
+	}
+
+	/** The grid with the first choice everywhere, then one more grid for each other accepted item. */
+	static List<CraftingContainer> grids(CraftingRecipe recipe) {
+		int width = 3;
+		List<Optional<Ingredient>> slots;
+		if (recipe instanceof ShapedRecipe shaped) {
+			width = shaped.getWidth();
+			slots = shaped.getIngredients().stream().map(i -> i.isEmpty() ? Optional.<Ingredient>empty() : Optional.of(i)).toList();
+		} else {
+			slots = new ArrayList<>(recipe.getIngredients().stream().map(Optional::of).toList());
+			slots.addAll(Collections.nCopies(9 - slots.size(), Optional.empty()));
+		}
+		List<List<ItemStack>> choices = slots.stream()
+				.map(slot -> slot.map(ingredient -> List.of(ingredient.getItems()))
+						.orElse(List.of(ItemStack.EMPTY)))
+				.toList();
+		List<CraftingContainer> grids = new ArrayList<>();
+		List<ItemStack> first = choices.stream().map(choice -> choice.get(0)).toList();
+		grids.add(TestCompat.grid(width, first.size() / width, first));
+		for (int slot = 0; slot < choices.size(); slot++) {
+			for (ItemStack other : choices.get(slot).subList(1, choices.get(slot).size())) {
+				List<ItemStack> grid = new ArrayList<>(first);
+				grid.set(slot, other);
+				grids.add(TestCompat.grid(width, first.size() / width, grid));
+			}
+		}
+		return grids;
+	}
+}

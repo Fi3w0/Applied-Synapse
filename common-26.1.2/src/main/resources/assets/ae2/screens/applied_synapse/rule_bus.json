@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json",
+    "../common/toolbox.json"
+  ],
+  "helpTopic": "applied_synapse:rule_buses.md",
+  "generatedBackground": {
+    "width": 176,
+    "height": 198
+  },
+  "widgets": {
+    "editFilter": {
+      "left": 6,
+      "top": 18,
+      "width": 22,
+      "height": 22
+    },
+    "editRegulator": {
+      "left": 6,
+      "top": 42,
+      "width": 22,
+      "height": 22
+    },
+    "openPriority": {
+      "left": 152,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "bound": {
+      "left": 8,
+      "top": 72,
+      "width": 160,
+      "height": 14
+    },
+    "boundValue": {
+      "left": 114,
+      "top": 73,
+      "width": 54,
+      "height": 12
+    }
+  }
+}

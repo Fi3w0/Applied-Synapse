@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json",
+    "../common/toolbox.json"
+  ],
+  "helpTopic": "applied_synapse:stock_keeper.md",
+  "generatedBackground": {
+    "width": 176,
+    "height": 226
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 8,
+      "top": 20,
+      "grid": "HORIZONTAL"
+    },
+    "STORAGE": {
+      "left": 8,
+      "top": 38,
+      "grid": "HORIZONTAL"
+    }
+  },
+  "widgets": {
+    "target": {
+      "left": 110,
+      "top": 69,
+      "width": 58,
+      "height": 12
+    },
+    "maximum": {
+      "left": 94,
+      "top": 84,
+      "width": 56,
+      "height": 12
+    },
+    "above": {
+      "left": 152,
+      "top": 82,
+      "width": 16,
+      "height": 16
+    },
+    "refill": {
+      "left": 8,
+      "top": 99,
+      "width": 160,
+      "height": 14
+    },
+    "craft": {
+      "left": 8,
+      "top": 114,
+      "width": 160,
+      "height": 14
+    }
+  }
+}

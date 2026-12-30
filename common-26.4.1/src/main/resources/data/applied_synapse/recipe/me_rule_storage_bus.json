@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:storage_bus",
+    "ae2:logic_processor",
+    "ae2:calculation_processor"
+  ],
+  "result": {
+    "id": "applied_synapse:me_rule_storage_bus"
+  }
+}

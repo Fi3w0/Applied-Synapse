@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
+  "license": "${mod_license}",
+  "icon": "applied_synapse_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "ae2": ["com.fiw.synapse.fabric.AppliedSynapseFabric"],
+    "modmenu": ["com.fiw.synapse.fabric.client.ModMenuEntry"],
+    "jade": ["com.fiw.synapse.client.integration.adapter.JadeAdapter"],
+    "jei_mod_plugin": ["com.fiw.synapse.client.integration.adapter.JeiAdapter"],
+    "journeymap": ["com.fiw.synapse.client.integration.adapter.JourneyMapAdapter"]
+  },
+  "mixins": [
+    "applied_synapse.mixins.json",
+    "applied_synapse.fabric.mixins.json"
+  ],
+  "accessWidener": "applied_synapse.accesswidener",
+  "depends": {
+    "fabricloader": ">=${fabric_loader_min_version}",
+    "fabric-api": ">=${fabric_api_min_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
+    "ae2": "${ae2_version}",
+    "forgeconfigapiport": ">=${forge_config_api_port_version}"
+  }
+}

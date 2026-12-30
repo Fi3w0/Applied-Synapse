@@ -1,0 +1,34 @@
+{
+  "parent": "applied_synapse:main/ring_worn",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:singularity_energy_card"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:singularity_energy_card"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.singularity_card.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.singularity_card.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

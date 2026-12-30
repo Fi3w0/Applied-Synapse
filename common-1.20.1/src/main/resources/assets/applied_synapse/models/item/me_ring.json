@@ -1,0 +1,12 @@
+{
+  "gui_light": "front",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "applied_synapse:item/me_ring_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "applied_synapse:item/me_ring_gui"
+    }
+  }
+}

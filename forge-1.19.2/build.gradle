@@ -1,0 +1,298 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev.legacyforge'
+}
+
+// Minecraft, loader and Java versions of this target are in this module's gradle.properties.
+
+evaluationDependsOn(':core')
+def coreMain = project(':core').sourceSets.main
+
+base {
+	archivesName = "${archives_base_name}-forge-${minecraft_version}"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+
+// Minecraft code shared with Fabric 1.19.2. Forge has one source set for both sides, so
+// the shared client code (src/client) is compiled into main. archcheck forbids
+// net.minecraft.client imports under common*/src/main.
+def common = rootProject.file("common-${minecraft_version}")
+sourceSets.main {
+	java.srcDir new File(common, 'src/main/java')
+	java.srcDir new File(common, 'src/client/java')
+	// Settings: Forge's own config classes, which Forge Config API Port brings to Fabric.
+	java.srcDir new File(common, 'src/config/java')
+	// Optional mods both loaders have.
+	java.srcDir new File(common, 'src/integration/java')
+	resources.srcDir new File(common, 'src/main/resources')
+}
+
+// Game tests run on a dedicated server (runGameTestServer), client tests in a real client
+// (runClientTest, through scripts/clienttest). Part of dev runs, never of the jar.
+// Both loaders share all but a few classes.
+sourceSets {
+	gametest
+	clienttest
+	[gametest, clienttest].each {
+		it.java.srcDir new File(common, "src/${it.name}/java")
+		it.resources.srcDir new File(common, "src/${it.name}/resources")
+		it.compileClasspath += sourceSets.main.output + coreMain.output
+		it.runtimeClasspath += sourceSets.main.output + coreMain.output
+	}
+	clienttest.compileClasspath += gametest.output
+}
+
+legacyForge {
+	enable {
+		forgeVersion = forge_version
+		// On a CI server the plugin skips this by default, and javac then trips over Minecraft's scrambled
+		// parameter names ("variable o is already defined").
+		disableRecompilation = false
+	}
+	addModdingDependenciesTo sourceSets.gametest
+	addModdingDependenciesTo sourceSets.clienttest
+
+	runs {
+		client {
+			client()
+			gameDirectory = file('run/client')
+		}
+
+		server {
+			server()
+			gameDirectory = file('run/server' + providers.gradleProperty('shard').getOrElse(''))
+			programArgument '--nogui'
+		}
+
+		clientTest {
+			client()
+			gameDirectory = file('run/clienttest' + providers.gradleProperty('shard').getOrElse(''))
+			sourceSet = sourceSets.clienttest
+			systemProperty 'applied_synapse.clienttest', providers.gradleProperty('part').getOrElse('all')
+			systemProperty 'applied_synapse.clienttest.port', providers.gradleProperty('port').getOrElse('25590')
+			systemProperty 'applied_synapse.clienttest.lang', providers.gradleProperty('lang').getOrElse('en_us')
+			systemProperty 'applied_synapse.clienttest.unicode', providers.gradleProperty('unicode').getOrElse('false')
+			systemProperty 'applied_synapse.clienttest.meeting', providers.gradleProperty('meeting').getOrElse('')
+			programArguments.addAll '--mixin.config', 'applied_synapse.clienttest.mixins.json'
+			programArguments.addAll '--username', providers.gradleProperty('player').getOrElse('Dev')
+		}
+
+		gameTestServer {
+			type = 'gameTestServer'
+			gameDirectory = file('run/gametest' + providers.gradleProperty('shard').getOrElse(''))
+			sourceSet = sourceSets.gametest
+			systemProperty 'forge.enabledGameTestNamespaces', mod_id
+			systemProperty 'applied_synapse.perf', providers.gradleProperty('perf').getOrElse('false')
+			systemProperty 'applied_synapse.gametest.share', providers.gradleProperty('share').getOrElse('')
+			if (project.hasProperty('tests')) {
+				systemProperty 'applied_synapse.tests', project.property('tests').toString()
+			}
+			if (project.hasProperty('testWorld')) {
+				programArguments.addAll '--universe', project.property('testWorld').toString()
+			}
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+			sourceSet coreMain
+			sourceSet sourceSets.gametest
+			if (gradle.startParameter.taskNames.any { it.endsWith('runClientTest') }) {
+				sourceSet sourceSets.clienttest
+			}
+		}
+	}
+}
+
+def mainMixinConfigs = ['applied_synapse.mixins.json', 'applied_synapse.forge.mixins.json']
+mixin {
+	add sourceSets.main, 'applied_synapse.refmap.json'
+	add sourceSets.clienttest, 'applied_synapse.clienttest.refmap.json'
+	mainMixinConfigs.each { config it }
+}
+
+repositories {
+	if (project.hasProperty('extraMods')) {
+		flatDir {
+			dirs project.property('extraMods')
+			content { includeGroup 'extra' }
+		}
+	}
+	maven { url = 'https://maven.minecraftforge.net/' }
+	maven {
+		name = 'ModMaven'
+		url = 'https://modmaven.dev/'
+		content { includeGroup 'appeng' }
+	}
+	maven {
+		name = 'Curios'
+		url = 'https://maven.theillusivec4.top/'
+		content { includeGroup 'top.theillusivec4.curios' }
+	}
+	maven {
+		name = 'FTB'
+		url = 'https://maven.ftb.dev/releases'
+		content { includeGroup 'dev.ftb.mods' }
+	}
+	maven {
+		name = 'BlameJared'
+		url = 'https://maven.blamejared.com'
+		content { includeGroup 'info.journeymap' }
+	}
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+}
+
+configurations {
+	localRuntime
+	runtimeClasspath.extendsFrom localRuntime
+	gametestCompileClasspath.extendsFrom compileClasspath
+	gametestRuntimeClasspath.extendsFrom runtimeClasspath
+	clienttestCompileClasspath.extendsFrom compileClasspath
+	clienttestRuntimeClasspath.extendsFrom runtimeClasspath
+}
+obfuscation.createRemappingConfiguration(configurations.localRuntime)
+
+tasks.named('check') {
+	dependsOn 'gametestClasses', 'clienttestClasses'
+}
+
+dependencies {
+	implementation project(':core')
+
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	clienttestAnnotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	compileOnly 'io.github.llamalad7:mixinextras-common:0.5.0'
+	annotationProcessor 'io.github.llamalad7:mixinextras-common:0.5.0'
+	implementation 'io.github.llamalad7:mixinextras-forge:0.5.0'
+	jarJar 'io.github.llamalad7:mixinextras-forge:[0.5.0,0.6)'
+
+	// Applied Energistics 2.
+	modCompileOnly "appeng:appliedenergistics2-forge:${ae2_version}"
+	modLocalRuntime(ae2_run ? "maven.modrinth:ae2:${ae2_run}" : "appeng:appliedenergistics2-forge:${ae2_version}")
+
+	if (curios.toBoolean()) {
+		modLocalRuntime "top.theillusivec4.curios:curios-forge:${curios_version}"
+	}
+
+	def playing = gradle.startParameter.taskNames.any { it.tokenize(':').last() == 'runClient' }
+	def wantedAddons = (playing && addons == 'false' ? 'xaero,jade,jei,mezzconfig' : addons).split(',')*.trim()
+	["jade:${jade_version}", "jei:${jei_version}", *addon_mods.split(',')]*.trim().each {
+		if (addons == 'true' || it.tokenize(':')[0] in wantedAddons) {
+			modLocalRuntime "maven.modrinth:${it}"
+		}
+	}
+	// -PextraMods=<folder> runs next to the jars in it, for mods named nowhere here.
+	if (project.hasProperty('extraMods')) {
+		fileTree(dir: project.property('extraMods'), include: '*.jar').each { modLocalRuntime "extra:${it.name - '.jar'}:0" }
+	}
+	if ('ae2wtlib' in wantedAddons) {
+		// With the libraries it asks for, and -Pcurios=true.
+		wireless_terminals.split(',')*.trim().each { modLocalRuntime "maven.modrinth:${it}" }
+	}
+	if ('journeymap' in wantedAddons) {
+		modLocalRuntime "maven.modrinth:journeymap:${journeymap_version}"
+	}
+	if ('xaero' in wantedAddons) {
+		modLocalRuntime "maven.modrinth:xaeros-minimap:${xaero_minimap_version}"
+	}
+	if ('ftbchunks' in wantedAddons) {
+		modLocalRuntime "maven.modrinth:architectury-api:${architectury_version}"
+		["ftb-chunks-forge:${ftb_chunks_version}", "ftb-library-forge:${ftb_library_version}",
+				"ftb-teams-forge:${ftb_teams_version}"].each {
+			modLocalRuntime("dev.ftb.mods:${it}") { transitive = false }
+		}
+	}
+	if ('embeddium' in wantedAddons) {
+		modLocalRuntime "maven.modrinth:embeddium:${embeddium_version}"
+	}
+	if ('oculus' in wantedAddons) {
+		modLocalRuntime "maven.modrinth:oculus:${oculus_version}"
+	}
+
+	// Optional integrations (isolated adapters, never bundled).
+	modCompileOnly "maven.modrinth:jade:${jade_version}"
+	modCompileOnly "maven.modrinth:jei:${jei_version}"
+	modCompileOnly "maven.modrinth:architectury-api:${architectury_version}"
+	modCompileOnly("dev.ftb.mods:ftb-chunks-forge:${ftb_chunks_version}") { transitive = false }
+	modCompileOnly("dev.ftb.mods:ftb-library-forge:${ftb_library_version}") { transitive = false }
+	modCompileOnly "maven.modrinth:journeymap:${journeymap_version}"
+	modCompileOnly "maven.modrinth:xaeros-minimap:${xaero_minimap_version}"
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+	var replaceProperties = [
+			mod_id                 : mod_id,
+			mod_name               : mod_name,
+			mod_description        : mod_description,
+			mod_author             : mod_author,
+			mod_license            : mod_license,
+			mod_version            : mod_version,
+			minecraft_version_range: minecraft_version_range,
+			forge_min_version      : forge_min_version,
+			ae2_version_range      : ae2_version_range
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from 'src/main/templates'
+	into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+legacyForge.ideSyncTask generateModMetadata
+
+processResources {
+	filesMatching('*.mixins.json') {
+		filter { line -> line == '{' ? '{\n  "refmap": "applied_synapse.refmap.json",' : line }
+	}
+}
+
+processClienttestResources {
+	filesMatching('*.mixins.json') {
+		filter { line -> line == '{' ? '{\n  "refmap": "applied_synapse.clienttest.refmap.json",' : line }
+	}
+}
+
+jar {
+	from coreMain.output
+	manifest.attributes('MixinConfigs': mainMixinConfigs.join(','))
+
+	def modId = mod_id
+	inputs.property 'modId', modId
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_${modId}" }
+	}
+}
+
+tasks.withType(JavaExec).configureEach {
+	if (name == 'runServer') standardInput = System.in
+}
+
+// Forge runs game tests in a normal world, where they would stand in a cave without daylight. Newer
+// versions use a flat world of their own; so does this, a new one for each run.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+	def game = file('run/gametest' + providers.gradleProperty('shard').getOrElse(''))
+	doFirst {
+		new File(game, 'world').deleteDir()
+		game.mkdirs()
+		new File(game, 'server.properties').text = 'level-type=minecraft\\:flat\ngenerate-structures=false\n' +
+				'sync-chunk-writes=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n'
+	}
+}
+
+// Renaming the jar's classes reads the name tables of every source set that has mixins.
+tasks.named('reobfJar') {
+	dependsOn 'compileJava', 'compileClienttestJava'
+}

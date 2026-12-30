@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/Fi3w0/Applied-Synapse/blob/main/DOCUMENTATION.md
+    about: Every part, card, command and setting. Worth a look before you report something as a bug.
+  - name: Exploits and duplication bugs
+    url: https://github.com/Fi3w0/Applied-Synapse/blob/main/SECURITY.md
+    about: Please report these in private.

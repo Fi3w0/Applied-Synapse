@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "helpTopic": "applied_synapse:crafting_watchdog.md",
+  "background": {
+    "texture": "guis/energy_level_emitter.png",
+    "srcRect": [
+      0,
+      0,
+      176,
+      186
+    ]
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 9,
+      "top": 19
+    }
+  },
+  "widgets": {
+    "seconds": {
+      "left": 128,
+      "top": 37,
+      "width": 40,
+      "height": 12
+    }
+  }
+}

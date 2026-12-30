@@ -1,0 +1,63 @@
+name: Bug report
+description: Something broke, crashed or behaved wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For item duplication or a way past the Security Station, please read [SECURITY.md](https://github.com/Fi3w0/Applied-Synapse/blob/main/SECURITY.md) instead.
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options: ["26.4.1", "26.3", "26.2", "26.1.2", "1.21.1", "1.20.1", "1.19.2"]
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options: [NeoForge, Forge, Fabric]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Mod versions
+      description: Applied Synapse and Applied Energistics 2, as the mod list shows them.
+      placeholder: Applied Synapse 1.0.0, AE2 26.1.14-beta
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      options: [Single player, Dedicated server, Both, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      placeholder: |
+        1. Put a Stock Keeper on a network
+        2. ...
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Attach `latest.log`, or the crash report if the game crashed. On a server, the server's log too.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The modpack, or the mods you think matter. Does it still happen with only AE2 and Applied Synapse?

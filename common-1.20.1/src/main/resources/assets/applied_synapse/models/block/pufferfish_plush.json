@@ -1,0 +1,449 @@
+{
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "skin": "applied_synapse:block/pufferfish_plush",
+  "particle": "minecraft:block/orange_wool"
+ },
+ "elements": [
+  {
+   "name": "body",
+   "from": [
+    4,
+    0,
+    3
+   ],
+   "to": [
+    12,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.25
+     ],
+     "texture": "#skin"
+    },
+    "south": {
+     "uv": [
+      2.0,
+      0.0,
+      4.0,
+      1.25
+     ],
+     "texture": "#skin"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      6.25,
+      1.25
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      6.25,
+      0.0,
+      8.5,
+      1.25
+     ],
+     "texture": "#skin"
+    },
+    "up": {
+     "uv": [
+      8.5,
+      0.0,
+      10.5,
+      2.25
+     ],
+     "texture": "#skin"
+    },
+    "down": {
+     "uv": [
+      10.5,
+      0.0,
+      12.5,
+      2.25
+     ],
+     "texture": "#skin"
+    }
+   }
+  },
+  {
+   "name": "tail",
+   "from": [
+    8,
+    1,
+    12
+   ],
+   "to": [
+    8,
+    5,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      1.0
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      13.5,
+      0.0,
+      14.5,
+      1.0
+     ],
+     "texture": "#skin"
+    }
+   }
+  },
+  {
+   "name": "dorsal",
+   "from": [
+    8,
+    5,
+    7
+   ],
+   "to": [
+    8,
+    7,
+    12
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      14.5,
+      0.0,
+      15.75,
+      0.5
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      2.25,
+      1.25,
+      2.75
+     ],
+     "texture": "#skin"
+    }
+   }
+  },
+  {
+   "name": "buds",
+   "from": [
+    4,
+    5,
+    12
+   ],
+   "to": [
+    12,
+    6,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.25,
+      2.25,
+      3.25,
+      2.5
+     ],
+     "texture": "#skin"
+    },
+    "south": {
+     "uv": [
+      3.25,
+      2.25,
+      5.25,
+      2.5
+     ],
+     "texture": "#skin"
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 22.5,
+    "origin": [
+     8,
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "name": "fin",
+   "from": [
+    0,
+    2,
+    6
+   ],
+   "to": [
+    4,
+    2,
+    10
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      5.25,
+      2.25,
+      6.25,
+      3.25
+     ],
+     "texture": "#skin"
+    },
+    "down": {
+     "uv": [
+      6.25,
+      2.25,
+      7.25,
+      3.25
+     ],
+     "texture": "#skin"
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": 22.5,
+    "origin": [
+     4,
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "name": "quills",
+   "from": [
+    4,
+    5,
+    3
+   ],
+   "to": [
+    4,
+    6,
+    12
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      7.25,
+      2.25,
+      9.5,
+      2.5
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      9.5,
+      2.25,
+      11.75,
+      2.5
+     ],
+     "texture": "#skin"
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": 45,
+    "origin": [
+     4,
+     5,
+     3
+    ]
+   }
+  },
+  {
+   "name": "fin",
+   "from": [
+    12,
+    2,
+    6
+   ],
+   "to": [
+    16,
+    2,
+    10
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      11.75,
+      2.25,
+      12.75,
+      3.25
+     ],
+     "texture": "#skin"
+    },
+    "down": {
+     "uv": [
+      12.75,
+      2.25,
+      13.75,
+      3.25
+     ],
+     "texture": "#skin"
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": -22.5,
+    "origin": [
+     12,
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "name": "quills",
+   "from": [
+    12,
+    5,
+    3
+   ],
+   "to": [
+    12,
+    6,
+    12
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      13.75,
+      2.25,
+      16.0,
+      2.5
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      3.25,
+      2.25,
+      3.5
+     ],
+     "texture": "#skin"
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": -45,
+    "origin": [
+     12,
+     5,
+     3
+    ]
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    25,
+    145,
+    0
+   ],
+   "translation": [
+    0,
+    5,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    65,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    1.5
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    145,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "head": {
+   "translation": [
+    0,
+    14.5,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

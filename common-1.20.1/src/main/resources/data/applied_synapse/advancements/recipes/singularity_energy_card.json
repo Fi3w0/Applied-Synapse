@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dense_energy_card": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:dense_energy_card"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "applied_synapse:singularity_energy_card"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dense_energy_card"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "applied_synapse:singularity_energy_card"
+    ]
+  }
+}

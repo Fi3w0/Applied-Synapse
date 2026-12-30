@@ -1,0 +1,31 @@
+plugins {
+	id 'java-library'
+}
+
+base {
+	archivesName = "${archives_base_name}-core"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+// Keep shared classes usable by Java 17 and later Minecraft targets.
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+}
+
+dependencies {
+	testImplementation platform("org.junit:junit-bom:${junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+
+	// The loader metadata files take the mod id and name from gradle.properties.
+	// The tests check that the constants in the code say the same.
+	systemProperty 'synapse.mod_id', mod_id
+	systemProperty 'synapse.mod_name', mod_name
+}

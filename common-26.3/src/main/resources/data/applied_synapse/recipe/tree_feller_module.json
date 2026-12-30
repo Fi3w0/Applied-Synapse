@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:advanced_card",
+    "ae2:engineering_processor",
+    "minecraft:diamond_axe"
+  ],
+  "result": {
+    "id": "applied_synapse:tree_feller_module"
+  }
+}

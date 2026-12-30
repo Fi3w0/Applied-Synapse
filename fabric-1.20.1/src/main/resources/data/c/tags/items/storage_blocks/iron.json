@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:iron_block",
+    {
+      "id": "#c:iron_storage_blocks",
+      "required": false
+    },
+    {
+      "id": "#c:iron_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    DataVersion: 4790,
+    size: [3, 2, 4],
+    data: [
+        {pos: [0, 0, 0], state: "minecraft:farmland{moisture:7}"},
+        {pos: [0, 0, 1], state: "minecraft:farmland{moisture:7}"},
+        {pos: [0, 0, 2], state: "minecraft:farmland{moisture:7}"},
+        {pos: [1, 0, 0], state: "minecraft:farmland{moisture:7}"},
+        {pos: [1, 0, 1], state: "minecraft:farmland{moisture:7}"},
+        {pos: [1, 0, 2], state: "minecraft:farmland{moisture:7}"},
+        {pos: [2, 0, 0], state: "minecraft:farmland{moisture:7}"},
+        {pos: [2, 0, 1], state: "minecraft:farmland{moisture:7}"},
+        {pos: [2, 0, 2], state: "minecraft:farmland{moisture:7}"},
+        {pos: [0, 1, 0], state: "minecraft:wheat{age:7}"},
+        {pos: [0, 1, 1], state: "minecraft:wheat{age:7}"},
+        {pos: [0, 1, 2], state: "minecraft:wheat{age:7}"},
+        {pos: [1, 1, 0], state: "minecraft:wheat{age:7}"},
+        {pos: [1, 1, 1], state: "minecraft:wheat{age:7}"},
+        {pos: [1, 1, 2], state: "minecraft:wheat{age:7}"},
+        {pos: [2, 1, 0], state: "minecraft:wheat{age:7}"},
+        {pos: [2, 1, 1], state: "minecraft:wheat{age:7}"},
+        {pos: [2, 1, 2], state: "minecraft:wheat{age:7}"},
+        {pos: [1, 1, 3], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {id: "ae2:cable_bus", cable: {id: "ae2:fluix_glass_cable", gn: {g: 1L, k: -1L, p: 0}, visual: {channelsDown: 1, connections: ["south"], missingChannel: 0b, powered: 1b}}, north: {id: "applied_synapse:harvesting_plane", gn: {g: 1L, k: -1L, p: 0}, visual: {missingChannel: 0b, powered: 1b}}, hasRedstone: 1, visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "minecraft:farmland{moisture:7}",
+        "minecraft:wheat{age:7}",
+        "ae2:cable_bus{light_level:0,waterlogged:false}"
+    ]
+}

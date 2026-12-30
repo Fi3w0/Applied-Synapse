@@ -1,0 +1,11 @@
+{
+    DataVersion: 4790,
+    size: [1, 1, 1],
+    data: [
+        {pos: [0, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {id: "ae2:cable_bus", cable: {id: "ae2:fluix_glass_cable", gn: {g: 1L, k: -1L, p: 0}, visual: {channelsDown: 1, connections: ["south"], missingChannel: 0b, powered: 1b}}, north: {id: "applied_synapse:community_terminal", gn: {g: 1L, k: -1L, p: 0}, visual: {missingChannel: 0b, powered: 1b}}, hasRedstone: 1, visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "ae2:cable_bus{light_level:0,waterlogged:false}"
+    ]
+}

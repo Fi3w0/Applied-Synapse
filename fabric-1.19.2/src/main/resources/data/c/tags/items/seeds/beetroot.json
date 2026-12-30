@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:beetroot_seeds",
+    {
+      "id": "#c:beetroot_seeds",
+      "required": false
+    }
+  ]
+}

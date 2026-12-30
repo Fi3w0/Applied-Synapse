@@ -1,0 +1,25 @@
+{
+  "parent": "applied_synapse:main/ring_worn",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:totem_backup_card"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.totem_backup.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.totem_backup.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

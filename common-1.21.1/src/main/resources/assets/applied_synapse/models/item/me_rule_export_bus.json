@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:item/export_bus",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "ae2:item/export_bus"
+    },
+    "detail": {
+      "parent": "applied_synapse:item/me_rule_export_bus_core"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "fluix": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ae2:fluix_crystal",
+              "ae2:certus_quartz_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "applied_synapse:holo_terminal"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.root.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.root.description"
+    },
+    "background": "minecraft:block/polished_deepslate",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "fluix"
+    ]
+  ]
+}

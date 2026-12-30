@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:diamond",
+    {
+      "id": "#c:diamond_gems",
+      "required": false
+    },
+    {
+      "id": "#c:diamond",
+      "required": false
+    },
+    {
+      "id": "#c:diamonds",
+      "required": false
+    }
+  ]
+}

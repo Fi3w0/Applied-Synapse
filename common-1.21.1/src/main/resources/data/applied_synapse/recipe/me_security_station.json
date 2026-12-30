@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:cell_component_16k"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    },
+    "g": {
+      "item": "ae2:quartz_glass"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "l": {
+      "item": "ae2:logic_processor"
+    }
+  },
+  "pattern": [
+    "iei",
+    "gcg",
+    "ili"
+  ],
+  "result": {
+    "id": "applied_synapse:me_security_station"
+  }
+}

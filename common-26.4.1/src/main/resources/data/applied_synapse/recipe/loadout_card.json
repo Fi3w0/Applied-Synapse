@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:advanced_card",
+    "ae2:engineering_processor",
+    "minecraft:item_frame"
+  ],
+  "result": {
+    "id": "applied_synapse:loadout_card"
+  }
+}

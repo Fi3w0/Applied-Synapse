@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:nether_wart",
+    {
+      "id": "#c:nether_wart_crops",
+      "required": false
+    }
+  ]
+}

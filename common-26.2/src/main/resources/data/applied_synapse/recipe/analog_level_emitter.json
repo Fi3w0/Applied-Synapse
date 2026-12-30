@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:level_emitter",
+    "minecraft:comparator"
+  ],
+  "result": {
+    "id": "applied_synapse:analog_level_emitter"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "applied_synapse:main/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:me_crafting_queue"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:me_crafting_queue"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.crafting_queue.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.crafting_queue.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

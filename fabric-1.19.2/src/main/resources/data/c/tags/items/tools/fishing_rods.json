@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:fishing_rod",
+    {
+      "id": "#c:fishing_rods_tools",
+      "required": false
+    },
+    {
+      "id": "#c:fishing_rods",
+      "required": false
+    }
+  ]
+}

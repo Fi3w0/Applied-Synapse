@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json"
+  ],
+  "generatedBackground": {
+    "width": 232,
+    "height": 178
+  },
+  "widgets": {
+    "back": {
+      "left": 208,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "log": {
+      "left": 8,
+      "top": 44,
+      "width": 206,
+      "height": 128
+    },
+    "logScroll": {
+      "left": 216,
+      "top": 45,
+      "width": 7,
+      "height": 126
+    }
+  },
+  "helpTopic": "applied_synapse:community_terminal.md"
+}

@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BlockItemMixin",
+    "EnchantmentHelperMixin",
+    "EnchantmentMixin",
+    "EnderDragonMixin",
+    "ExplosionMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerEntityMixin",
+    "ServerPlayerMixin",
+    "WitherBossMixin"
+  ],
+  "client": [
+    "client.BlockGlowMixin",
+    "client.BossBarPlaceMixin",
+    "client.ElementReaderMixin",
+    "client.FaceBakeMixin",
+    "client.FaceMixin",
+    "client.FaceReaderMixin",
+    "client.GlowMixin",
+    "client.GuiMixin",
+    "client.GuidePagesMixin",
+    "client.HeldRingMixin",
+    "client.RingSlotFrameMixin",
+    "client.ToastMixin",
+    "client.TooltipWrapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

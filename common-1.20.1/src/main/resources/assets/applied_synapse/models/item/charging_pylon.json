@@ -1,0 +1,12 @@
+{
+  "parent": "applied_synapse:block/charging_pylon_on",
+  "loader": "forge:composite",
+  "children": {
+    "base": {
+      "parent": "applied_synapse:block/charging_pylon_on"
+    },
+    "detail": {
+      "parent": "applied_synapse:block/charging_pylon_coils"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "applied_synapse:item/analog_level_emitter"
+ }
+}

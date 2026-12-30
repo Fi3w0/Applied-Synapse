@@ -1,0 +1,35 @@
+{
+ "textures": {
+  "core": "applied_synapse:part/rule_core_import",
+  "particle": "applied_synapse:part/rule_core_import"
+ },
+ "elements": [
+  {
+   "from": [
+    5.0,
+    5.0,
+    -0.02
+   ],
+   "to": [
+    11.0,
+    11.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#core",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

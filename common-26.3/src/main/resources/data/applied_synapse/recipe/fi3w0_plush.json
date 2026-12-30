@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lime_stained_glass_pane",
+    "minecraft:pufferfish",
+    "minecraft:clock",
+    "minecraft:amethyst_shard",
+    "minecraft:prismarine_shard",
+    "ae2:fluix_crystal",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "applied_synapse:fi3w0_plush"
+  }
+}

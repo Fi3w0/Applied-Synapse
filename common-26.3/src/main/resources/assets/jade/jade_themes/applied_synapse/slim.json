@@ -1,0 +1,29 @@
+{
+  "version": 200,
+  "styleName": "jade.slim",
+  "tooltipStyle": {
+    "sprite": "jade:dark_slim"
+  },
+  "text": {
+    "colors": {
+      "normal": "#E0E0E0",
+      "info": "#9BCFFF",
+      "title": "#6CE1C4",
+      "success": "#6CE1C4",
+      "warning": "#E8B238",
+      "danger": "#D0403A",
+      "failure": "#D0403A"
+    },
+    "shadow": true,
+    "itemAmountColor": "#9BCFFF"
+  },
+  "progressColors": {
+    "normal": "#38A590",
+    "info": "#9BCFFF",
+    "title": "#6CE1C4",
+    "success": "#6CE1C4",
+    "warning": "#E8B238",
+    "danger": "#D0403A",
+    "failure": "#D0403A"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:item/storage_bus",
+  "loader": "forge:composite",
+  "children": {
+    "base": {
+      "parent": "ae2:item/storage_bus"
+    },
+    "detail": {
+      "parent": "applied_synapse:item/me_rule_storage_bus_core"
+    }
+  }
+}

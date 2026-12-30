@@ -1,0 +1,355 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "ae2:block/interface",
+  "sheet": "applied_synapse:block/charging_pylon",
+  "rod": "ae2:block/fluix_block",
+  "lamp": "applied_synapse:block/charging_pylon_lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    3,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      0.75
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      0.75
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      0.75
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      0.75
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      3.5,
+      0.0,
+      7.0,
+      3.5
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      0.0,
+      11.0,
+      4.0
+     ],
+     "texture": "#sheet",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    4
+   ],
+   "to": [
+    12,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      13.0,
+      0.0,
+      15.0,
+      2.0
+     ],
+     "texture": "#sheet"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    4,
+    6
+   ],
+   "to": [
+    10,
+    12,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      2,
+      8,
+      13
+     ],
+     "texture": "#rod",
+     "neoforge_data": {
+      "light_emission": 12
+     }
+    },
+    "south": {
+     "uv": [
+      4,
+      2,
+      8,
+      13
+     ],
+     "texture": "#rod",
+     "neoforge_data": {
+      "light_emission": 12
+     }
+    },
+    "west": {
+     "uv": [
+      4,
+      2,
+      8,
+      13
+     ],
+     "texture": "#rod",
+     "neoforge_data": {
+      "light_emission": 12
+     }
+    },
+    "east": {
+     "uv": [
+      4,
+      2,
+      8,
+      13
+     ],
+     "texture": "#rod",
+     "neoforge_data": {
+      "light_emission": 12
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    12,
+    4
+   ],
+   "to": [
+    12,
+    13,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      0.0,
+      13.0,
+      0.25
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      13.0,
+      0.0,
+      15.0,
+      2.0
+     ],
+     "texture": "#sheet"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    13,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      4.0,
+      3.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      4.0,
+      3.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      4.0,
+      3.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      4.0,
+      3.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      3.0,
+      4.0,
+      6.0,
+      7.0
+     ],
+     "texture": "#sheet",
+     "cullface": "up"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      4.0,
+      9.0,
+      7.0
+     ],
+     "texture": "#sheet"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    16,
+    5
+   ],
+   "to": [
+    11,
+    16.02,
+    11
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#lamp",
+     "neoforge_data": {
+      "light_emission": 15
+     }
+    }
+   }
+  }
+ ]
+}

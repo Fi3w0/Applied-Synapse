@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "ae2:calculation_processor",
+    "f": "ae2:engineering_processor",
+    "i": "#c:ingots/iron",
+    "l": "ae2:logic_processor",
+    "x": "#ae2:interface"
+  },
+  "pattern": [
+    "ifi",
+    "cxc",
+    "ili"
+  ],
+  "result": {
+    "id": "applied_synapse:me_stock_keeper"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AdvancedAeCrafterMixin",
+    "AdvancedAeJobAccessor",
+    "AdvancedAeJobMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

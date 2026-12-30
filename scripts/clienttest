@@ -1,0 +1,98 @@
+#!/bin/sh
+# Client tests in a real NeoForge client. Usage: scripts/clienttest [version] [scenario[,scenario...]|all] [language]
+# Exit 0 when every scenario passed, 1 otherwise. Screenshots and the log land in
+# $module/run/clienttest/.
+# With kwin_wayland installed the game runs in a private virtual compositor, so no window
+# appears; CLIENTTEST_SHARD=2 uses run/clienttest2/ instead, so several can run side by side (see
+# scripts/clienttest-shards). CLIENTTEST_WINDOW=1 forces a normal window. CLIENTTEST_TIMEOUT is in seconds.
+set -u
+
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/scripts/target.sh"
+part=${1:-all}
+lang=${2:-en_us}
+shard=${CLIENTTEST_SHARD:-}
+run="$repo/$module/run/clienttest$shard"
+result="$run/clienttest-result.txt"
+limit=${CLIENTTEST_TIMEOUT:-900}
+
+case $part in
+    *[!a-z0-9_,]*) echo "clienttest: bad scenario name: $part" >&2; exit 1 ;;
+esac
+case $shard in
+    *[!0-9]*) echo "clienttest: bad shard: $shard" >&2; exit 1 ;;
+esac
+case $lang in
+    *[!a-z0-9_]*) echo "clienttest: bad language: $lang" >&2; exit 1 ;;
+esac
+
+. "$repo/scripts/run-turn.sh"
+mkdir -p "$run/config"
+# options.txt too: it would keep key bindings from before a default changed.
+rm -rf "$result" "$run/screenshots" "$run/saves" "$run/options.txt"
+# From 26.2 on, FML's early loading window cannot hand its GL context over under a virtual kwin_wayland.
+case $target in
+    26.2 | 26.3 | 26.4.1)
+        if [ -f "$run/config/fml.toml" ]; then
+            sed -i 's/^earlyWindowControl = true$/earlyWindowControl = false/' "$run/config/fml.toml"
+        else
+            printf 'earlyWindowControl = false\n' > "$run/config/fml.toml"
+        fi
+        ;;
+esac
+
+kwin=$(command -v kwin_wayland || true)
+if [ -z "${CLIENTTEST_WINDOW:-}" ] && [ -n "$kwin" ] && command -v dbus-run-session >/dev/null; then
+    private=$(mktemp -d "${TMPDIR:-/tmp}/synapse-kwin.XXXXXX") || exit 1
+    trap 'rm -rf "$private"' EXIT
+    trap 'exit 1' INT TERM
+    mkdir -m 700 "$private/runtime"
+    # KWin's Qt plugin refuses another name; the copy also drops the file capability.
+    cp "$kwin" "$private/kwin_wayland"
+    # No service directories: nothing of the real session gets started.
+    cat > "$private/bus.conf" <<CONF
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+  <listen>unix:tmpdir=$private/runtime</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+CONF
+    # KWin does not pass on the exit status; the result file is the verdict.
+    cat > "$private/game" <<'GAME'
+#!/bin/sh
+cd "$CLIENTTEST_REPO" && exec timeout "$CLIENTTEST_LIMIT" nice -n 10 sh gradlew --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" --no-daemon \
+    :$module:runClientTest -Ppart="$CLIENTTEST_PART" -Plang="$CLIENTTEST_LANG" -Pshard="$CLIENTTEST_SHARD" $CLIENTTEST_ARGS
+GAME
+    chmod +x "$private/game"
+    echo "clienttest: running off screen"
+    turn "$run"
+    env -i HOME="$HOME" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$private/runtime" \
+        JAVA_HOME="${JAVA_HOME:-}" JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-}" GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}" \
+        target="$target" module="$module" CLIENTTEST_REPO="$repo" CLIENTTEST_PART="$part" CLIENTTEST_LIMIT="$limit" CLIENTTEST_LANG="$lang" CLIENTTEST_SHARD="$shard" CLIENTTEST_ARGS="${CLIENTTEST_ARGS:-}" \
+        dbus-run-session --config-file="$private/bus.conf" -- \
+        "$private/kwin_wayland" --virtual --width 1920 --height 1200 --xwayland --no-lockscreen \
+        --socket wayland-synapse --exit-with-session "$private/game"
+else
+    echo "clienttest: running in a window"
+    turn "$run"
+    if command -v timeout >/dev/null; then
+        (cd "$repo" && timeout "$limit" nice -n 10 sh gradlew --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" :$module:runClientTest -Ppart="$part" -Plang="$lang" -Pshard="$shard" ${CLIENTTEST_ARGS:-})
+    else
+        (cd "$repo" && nice -n 10 sh gradlew --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" :$module:runClientTest -Ppart="$part" -Plang="$lang" -Pshard="$shard" ${CLIENTTEST_ARGS:-})
+    fi
+fi
+
+if [ -f "$result" ]; then
+    cat "$result"
+    [ "$(head -n 1 "$result")" = PASS ] && exit 0
+else
+    echo "clienttest: FAIL, the game wrote no result; see $run/logs/latest.log" >&2
+fi
+exit 1

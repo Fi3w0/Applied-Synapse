@@ -1,0 +1,331 @@
+{
+  "parent": "ae2:item/part_base",
+  "textures": {
+    "plate": "applied_synapse:part/analog_level_emitter",
+    "front": "applied_synapse:part/analog_level_emitter",
+    "emitter": "ae2:part/level_emitter_on",
+    "sides": "ae2:part/monitor_sides",
+    "particle": "ae2:part/level_emitter_off",
+    "stem": "ae2:part/level_emitter_off"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        5,
+        9
+      ],
+      "to": [
+        13,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            13,
+            11
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            13,
+            11
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#front"
+        },
+        "west": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#front"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#front"
+        },
+        "down": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7,
+        8
+      ],
+      "to": [
+        6,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "east": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7,
+        7
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "east": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        7,
+        6
+      ],
+      "to": [
+        12,
+        9,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "east": {
+          "uv": [
+            8,
+            7,
+            6,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "texture": "#emitter",
+          "emissivity": 15,
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        7,
+        8
+      ],
+      "to": [
+        12,
+        9,
+        9
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            8,
+            7,
+            9,
+            9
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            9,
+            7,
+            8,
+            9
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            8,
+            7,
+            9,
+            9
+          ],
+          "texture": "#stem",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            8,
+            7,
+            9,
+            9
+          ],
+          "texture": "#stem",
+          "rotation": 270
+        }
+      }
+    }
+  ]
+}

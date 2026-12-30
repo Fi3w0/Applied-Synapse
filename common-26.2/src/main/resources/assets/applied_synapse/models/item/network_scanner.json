@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2:item/wireless_terminal",
+    "layer1": "applied_synapse:item/network_scanner"
+  }
+}

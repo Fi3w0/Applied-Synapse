@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "applied_synapse:charging_pylon",
+          "modifier": {
+            "source": "block_entity",
+            "include": [
+              "minecraft:custom_name"
+            ],
+            "type": "minecraft:copy_components"
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

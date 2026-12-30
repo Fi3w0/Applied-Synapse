@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "helpTopic": "applied_synapse:me_ring.md#auto-feed-card",
+  "generatedBackground": {
+    "width": 176,
+    "height": 226
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 8,
+      "top": 90,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 152,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "mode_auto": {
+      "left": 8,
+      "top": 17,
+      "width": 160,
+      "height": 17
+    },
+    "mode_full": {
+      "left": 8,
+      "top": 34,
+      "width": 160,
+      "height": 17
+    },
+    "mode_smart": {
+      "left": 8,
+      "top": 51,
+      "width": 160,
+      "height": 17
+    },
+    "list": {
+      "left": 8,
+      "top": 71,
+      "width": 79,
+      "height": 16
+    },
+    "protect": {
+      "left": 89,
+      "top": 71,
+      "width": 79,
+      "height": 16
+    }
+  }
+}

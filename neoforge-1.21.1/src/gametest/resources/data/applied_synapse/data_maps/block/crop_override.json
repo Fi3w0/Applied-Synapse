@@ -1,0 +1,12 @@
+{
+  "values": {
+    "minecraft:snow": {
+      "property": "layers",
+      "min": 8
+    },
+    "minecraft:dead_bush": {
+      "property": "ripeness",
+      "min": 1
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:prismarine_crystals",
+    {
+      "id": "#c:prismarine_gems",
+      "required": false
+    },
+    {
+      "id": "#c:prismarine",
+      "required": false
+    },
+    {
+      "id": "#c:prismarines",
+      "required": false
+    }
+  ]
+}

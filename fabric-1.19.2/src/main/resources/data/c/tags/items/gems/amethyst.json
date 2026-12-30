@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:amethyst_shard",
+    {
+      "id": "#c:amethyst_gems",
+      "required": false
+    },
+    {
+      "id": "#c:amethyst",
+      "required": false
+    },
+    {
+      "id": "#c:amethysts",
+      "required": false
+    }
+  ]
+}

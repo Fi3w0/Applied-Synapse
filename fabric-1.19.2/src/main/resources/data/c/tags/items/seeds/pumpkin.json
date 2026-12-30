@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:pumpkin_seeds",
+    {
+      "id": "#c:pumpkin_seeds",
+      "required": false
+    }
+  ]
+}

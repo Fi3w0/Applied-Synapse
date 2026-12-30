@@ -1,0 +1,12 @@
+{
+  "parent": "applied_synapse:block/me_stock_keeper_on",
+  "loader": "forge:composite",
+  "children": {
+    "base": {
+      "parent": "applied_synapse:block/me_stock_keeper_on"
+    },
+    "detail": {
+      "parent": "applied_synapse:block/me_stock_keeper_stock"
+    }
+  }
+}

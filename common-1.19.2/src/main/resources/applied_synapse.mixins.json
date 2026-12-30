@@ -1,0 +1,44 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ChestCellMixin",
+    "CraftConfirmMenuMixin",
+    "CraftingCpuLogicMixin",
+    "CraftingServiceMixin",
+    "CraftingTermMenuMixin",
+    "CreativeRingSlotMixin",
+    "DelegatingInventoryAccessor",
+    "DriveCellsMixin",
+    "ExecutingCraftingJobAccessor",
+    "FillCraftingGridMixin",
+    "GridNodeMixin",
+    "HopperCartMixin",
+    "InventoryMenuMixin",
+    "ItemEntityAccessor",
+    "MEStorageMenuMixin",
+    "MolecularAssemblerMixin",
+    "NetworkStorageMixin",
+    "QuantumClusterAccessor",
+    "RecipeManagerMixin",
+    "WirelessLibFinderMixin",
+    "WirelessTerminalReachMixin",
+    "WrenchAnvilMixin",
+    "WrenchTableMixin"
+  ],
+  "client": [
+    "client.ChatPlaceMixin",
+    "client.ContainerScreenAccessor",
+    "client.CraftConfirmScreenMixin",
+    "client.CreativeInventoryScreenMixin",
+    "client.HudTextPlaceMixin",
+    "client.MultiPlayerGameModeAccessor",
+    "client.SlotPositionAccessor",
+    "client.SubtitlePlaceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

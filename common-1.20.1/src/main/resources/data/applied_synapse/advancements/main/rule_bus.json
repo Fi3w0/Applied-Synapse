@@ -1,0 +1,35 @@
+{
+  "parent": "applied_synapse:main/rule_filter",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:me_rule_import_bus",
+              "applied_synapse:me_rule_export_bus",
+              "applied_synapse:me_rule_storage_bus"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:me_rule_import_bus"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.rule_bus.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.rule_bus.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

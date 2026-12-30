@@ -1,0 +1,233 @@
+package com.fiw.synapse.client.integration.adapter;
+
+import java.util.List;
+
+
+import com.fiw.synapse.AppliedSynapse;
+import com.fiw.synapse.client.integration.MapPoint;
+import com.fiw.synapse.client.integration.MapStatusLine;
+import com.fiw.synapse.client.integration.NetworkMapView;
+import com.fiw.synapse.client.ring.RingPalette;
+import com.fiw.synapse.client.ring.RingView;
+import com.fiw.synapse.core.integration.NetworkMarker;
+import com.fiw.synapse.integration.NetworkMapPayload;
+import com.fiw.synapse.ring.RingCard;
+import com.fiw.synapse.ring.RingStatusPayload;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftbchunks.api.client.event.MapIconEvent;
+import dev.ftb.mods.ftbchunks.api.client.icon.MapIcon;
+import dev.ftb.mods.ftbchunks.api.client.icon.MapType;
+import dev.ftb.mods.ftbchunks.api.client.minimap.MinimapContext;
+import dev.ftb.mods.ftbchunks.api.client.minimap.MinimapInfoComponent;
+import dev.ftb.mods.ftblibrary.ui.input.Key;
+import dev.ftb.mods.ftblibrary.ui.input.MouseButton;
+import dev.ftb.mods.ftblibrary.ui.BaseScreen;
+import dev.ftb.mods.ftblibrary.util.TooltipList;
+
+/**
+ * Optional client-only FTB Chunks integration, isolated in one class and loaded only when
+ * {@code ftbchunks} is present. FTB Chunks saves every waypoint it has on this version, and its files
+ * are not ours to write: ring waypoints and team marks are icons on its two maps, and the ring's own
+ * beacons stay in the world.
+ */
+public final class FtbChunksAdapter {
+	private static final ResourceLocation INFO_ID = AppliedSynapse.id("me_network");
+	private static final MapIcon ACCENT = new CyberAccent();
+	private static List<MapPoint> shown = List.of();
+	private static NetworkMapPayload shownMap;
+
+	private FtbChunksAdapter() {
+	}
+
+	/** Subscribes to FTB Chunks client events and to Applied Synapse's client network view. */
+	public static void register() {
+		MapIconEvent.MINIMAP.register(FtbChunksAdapter::onMapIcons);
+		MapIconEvent.LARGE_MAP.register(FtbChunksAdapter::onMapIcons);
+		FTBChunksAPI.clientApi().registerMinimapComponent(new NetworkInfoRow());
+		NetworkMapView.addListener(FtbChunksAdapter::refresh);
+	}
+
+	private static void onMapIcons(MapIconEvent event) {
+		if (event.getMapType() == MapType.MINIMAP) {
+			event.add(ACCENT);
+		}
+		for (MapPoint point : MapPoint.current()) {
+			if (point.dimension().equals(event.getDimension())) {
+				event.add(new PlaceIcon(point.pos(), point.name(), point.rgb(), true));
+			}
+		}
+		NetworkMapPayload map = NetworkMapView.current();
+		if (!map.active() || !RingView.status().worn()) {
+			return;
+		}
+		ResourceKey<Level> dimension = event.getDimension();
+		if (!map.dimension().equals(dimension)) {
+			return;
+		}
+		for (NetworkMarker marker : map.markers()) {
+			event.add(new PlaceIcon(new BlockPos(marker.x(), marker.y(), marker.z()), marker.label(),
+					marker.kind().rgb(), false));
+		}
+	}
+
+	private static void refresh() {
+		// The ring reports every second: only a change is worth collecting the icons again.
+		if (MapPoint.current().equals(shown) && NetworkMapView.current().equals(shownMap)) {
+			return;
+		}
+		try {
+			var clientApi = FTBChunksAPI.clientApi();
+			if (clientApi == null) {
+				return;
+			}
+			clientApi.requestMinimapIconRefresh();
+			shown = MapPoint.current();
+			shownMap = NetworkMapView.current();
+		} catch (RuntimeException ignored) {
+			// FTB Chunks client API may not be initialized yet before a world loads.
+		}
+	}
+
+	/** A square in the colour of what stands there; places the player follows stay on the minimap's edge. */
+	private record PlaceIcon(BlockPos pos, String name, int rgb, boolean followed) implements MapIcon {
+		@Override
+		public Vec3 getPos(float delta) {
+			return Vec3.atCenterOf(pos);
+		}
+
+		@Override
+		public boolean isIconOnEdge(MapType mapType, boolean outsideVisibleArea) {
+			return followed && mapType.isMinimap() && outsideVisibleArea;
+		}
+
+		@Override
+		public boolean isVisible(MapType mapType, double distanceToPlayer, boolean outsideVisibleArea) {
+			return !mapType.isWorldIcon();
+		}
+
+		@Override
+		public void addTooltip(TooltipList list) {
+			list.add(Component.literal(name));
+		}
+
+		@Override
+		public boolean onMousePressed(BaseScreen screen, MouseButton button) {
+			return false;
+		}
+
+		@Override
+		public boolean onKeyPressed(BaseScreen screen, Key key) {
+			return false;
+		}
+
+		@Override
+		public void draw(MapType mapType, GuiGraphics graphics, int x, int y, int w, int h,
+				boolean outsideVisibleArea, int iconAlpha) {
+			int alpha = com.fiw.synapse.Numbers.clamp(iconAlpha, 0, 255) << 24;
+			int border = alpha | (RingPalette.OUTLINE & 0xFFFFFF);
+			int fill = alpha | (rgb & 0xFFFFFF);
+			int pad = Math.max(1, Math.min(w, h) / 4);
+			graphics.fill(x + pad - 1, y + pad - 1, x + w - pad + 1, y + h - pad + 1, border);
+			graphics.fill(x + pad, y + pad, x + w - pad, y + h - pad, fill);
+		}
+	}
+
+	/**
+	 * FTB Chunks has no minimap layers on this version. Its minimap draws each icon in a unit square
+	 * scaled to 1/16 of the map width. A player-centred icon at scale 16 follows the frame,
+	 * including when the user moves or resizes it or puts the info rows above it.
+	 */
+	private static final class CyberAccent implements MapIcon {
+		@Override
+		public Vec3 getPos(float delta) {
+			return Minecraft.getInstance().player.getPosition(delta);
+		}
+
+		@Override
+		public double getIconScale(MapType type) {
+			return 16;
+		}
+
+		@Override
+		public boolean isVisible(MapType type, double distance, boolean outside) {
+			RingStatusPayload status = RingView.status();
+			return type == MapType.MINIMAP && status.worn() && status.active(RingCard.HUD);
+		}
+
+		@Override
+		public boolean onMousePressed(BaseScreen screen, MouseButton button) {
+			return false;
+		}
+
+		@Override
+		public boolean onKeyPressed(BaseScreen screen, Key key) {
+			return false;
+		}
+
+		@Override
+		public void draw(MapType type, GuiGraphics graphics, int x, int y, int w, int h, boolean outside, int alpha) {
+			var pose = graphics.pose();
+			int size = Math.round(pose.last().pose().m00());
+			if (size < 1) {
+				return;
+			}
+			var map = NetworkMapView.current();
+			int color = map.active() && map.intrusion() != null ? RingPalette.RED : RingPalette.TEAL_DIM;
+			int tick = Math.max(4, size / 8);
+			pose.pushPose();
+			pose.scale(1f / size, 1f / size, 1);
+			for (int edge = 0; edge < 2; edge++) {
+				int start = edge == 0 ? 0 : size - tick;
+				int end = start + tick;
+				graphics.fill(start, 0, end, 1, color);
+				graphics.fill(start, size - 1, end, size, color);
+				graphics.fill(0, start, 1, end, color);
+				graphics.fill(size - 1, start, size, end, color);
+			}
+			pose.popPose();
+		}
+	}
+
+	private static final class NetworkInfoRow implements MinimapInfoComponent {
+		@Override
+		public ResourceLocation id() {
+			return INFO_ID;
+		}
+
+		@Override
+		public boolean shouldRender(MinimapContext context) {
+			return MapStatusLine.current() != null;
+		}
+
+		@Override
+		public int height(MinimapContext context) {
+			return computeLineHeight(context.minecraft(), 1);
+		}
+
+		@Override
+		public void render(MinimapContext context, GuiGraphics graphics, Font font) {
+			Component line = MapStatusLine.current();
+			if (line != null) {
+				drawCenteredText(font, graphics, line, 0);
+			}
+		}
+
+		@Override
+		public Component displayName() {
+			return Component.translatable("integration.applied_synapse.minimap_row");
+		}
+	}
+
+}

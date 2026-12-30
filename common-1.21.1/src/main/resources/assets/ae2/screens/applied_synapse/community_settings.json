@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "generatedBackground": {
+    "width": 176,
+    "height": 226
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 8,
+      "top": 20,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 152,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "perItem": {
+      "left": 112,
+      "top": 97,
+      "width": 56,
+      "height": 12
+    },
+    "total": {
+      "left": 112,
+      "top": 112,
+      "width": 56,
+      "height": 12
+    }
+  },
+  "helpTopic": "applied_synapse:community_terminal.md"
+}

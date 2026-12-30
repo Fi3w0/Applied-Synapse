@@ -1,0 +1,24 @@
+{
+  "parent": "applied_synapse:main/fi3w0_plush",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "applied_synapse:pufferfish_plush"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.pufferfish.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.pufferfish.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Applied Synapse",
+    "pack_format": 9,
+    "forge:server_data_pack_format": 10,
+    "forge:client_resources_pack_format": 9
+  }
+}

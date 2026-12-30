@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "applied_synapse:block/me_stock_keeper_on"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "applied_synapse:block/me_stock_keeper_stock"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "f": {
+      "item": "ae2:fluix_block"
+    },
+    "n": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "w": {
+      "tag": "ae2:quartz_wrench"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "pattern": [
+    "fnf",
+    "ewe",
+    " f "
+  ],
+  "result": {
+    "id": "applied_synapse:synapse_wrench"
+  }
+}

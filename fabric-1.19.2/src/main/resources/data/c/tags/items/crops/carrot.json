@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:carrot",
+    {
+      "id": "#c:carrot_crops",
+      "required": false
+    }
+  ]
+}

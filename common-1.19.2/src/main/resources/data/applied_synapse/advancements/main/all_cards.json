@@ -1,0 +1,169 @@
+{
+  "parent": "applied_synapse:main/ring_worn",
+  "criteria": {
+    "auto_feed_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:auto_feed_card"
+            ]
+          }
+        ]
+      }
+    },
+    "totem_backup_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:totem_backup_card"
+            ]
+          }
+        ]
+      }
+    },
+    "arrow_supply_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:arrow_supply_card"
+            ]
+          }
+        ]
+      }
+    },
+    "rocket_supply_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:rocket_supply_card"
+            ]
+          }
+        ]
+      }
+    },
+    "quick_deposit_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:quick_deposit_card"
+            ]
+          }
+        ]
+      }
+    },
+    "overflow_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:overflow_card"
+            ]
+          }
+        ]
+      }
+    },
+    "loadout_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:loadout_card"
+            ]
+          }
+        ]
+      }
+    },
+    "lamplighter_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:lamplighter_card"
+            ]
+          }
+        ]
+      }
+    },
+    "recharge_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:recharge_card"
+            ]
+          }
+        ]
+      }
+    },
+    "hud_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "applied_synapse:hud_card"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "applied_synapse:hud_card"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.all_cards.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.all_cards.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "auto_feed_card"
+    ],
+    [
+      "totem_backup_card"
+    ],
+    [
+      "arrow_supply_card"
+    ],
+    [
+      "rocket_supply_card"
+    ],
+    [
+      "quick_deposit_card"
+    ],
+    [
+      "overflow_card"
+    ],
+    [
+      "loadout_card"
+    ],
+    [
+      "lamplighter_card"
+    ],
+    [
+      "recharge_card"
+    ],
+    [
+      "hud_card"
+    ]
+  ]
+}

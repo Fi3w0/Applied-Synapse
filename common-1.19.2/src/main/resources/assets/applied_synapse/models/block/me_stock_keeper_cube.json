@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "ae2:block/interface",
+  "sheet": "applied_synapse:block/me_stock_keeper"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    6.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    9.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      9.25,
+      4.0,
+      10.0,
+      4.75
+     ],
+     "texture": "#sheet"
+    }
+   }
+  }
+ ]
+}

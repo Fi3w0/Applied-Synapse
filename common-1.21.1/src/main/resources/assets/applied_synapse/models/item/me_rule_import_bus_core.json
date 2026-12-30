@@ -1,0 +1,36 @@
+{
+ "parent": "ae2:item/part_base",
+ "textures": {
+  "core": "applied_synapse:part/rule_core_import",
+  "particle": "applied_synapse:part/rule_core_import"
+ },
+ "elements": [
+  {
+   "from": [
+    5.0,
+    5.0,
+    6.98
+   ],
+   "to": [
+    11.0,
+    11.0,
+    7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#core",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

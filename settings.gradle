@@ -1,0 +1,35 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'NeoForged'
+			url = 'https://maven.neoforged.net/releases'
+		}
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	// Lets Gradle download the JDK a module asks for when it is not installed.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'applied-synapse'
+
+// Plain Java rules and math with no Minecraft code. Its classes go into the loader jar.
+include('core')
+
+// One module per Minecraft version and loader. Each compiles the shared Minecraft code in
+// common-<version>/, which is a source folder, not a Gradle project.
+include('neoforge-26.4.1')
+include('neoforge-26.3')
+include('neoforge-26.2')
+include('neoforge-26.1.2')
+include('neoforge-1.21.1')
+include('forge-1.20.1')
+include('fabric-1.20.1')
+include('forge-1.19.2')
+include('fabric-1.19.2')

@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:item/import_bus",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "ae2:item/import_bus"
+    },
+    "detail": {
+      "parent": "applied_synapse:item/me_rule_import_bus_core"
+    }
+  }
+}

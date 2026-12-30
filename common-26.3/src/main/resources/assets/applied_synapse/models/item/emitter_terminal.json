@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:item/display_base",
+  "textures": {
+    "front_medium": "ae2:part/terminal_medium",
+    "front": "ae2:part/monitor_front",
+    "front_bright": "applied_synapse:part/emitter_terminal_bright",
+    "front_dark": "applied_synapse:part/emitter_terminal_dark"
+  }
+}

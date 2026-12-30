@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.clienttest.framemixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "FrameMixin",
+    "OwnPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

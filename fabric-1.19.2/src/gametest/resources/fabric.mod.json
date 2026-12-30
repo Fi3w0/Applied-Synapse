@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "applied_synapse_gametest",
+  "version": "1.0.0",
+  "name": "Applied Synapse game tests",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.fiw.synapse.gametest.Loader"],
+    "fabric-gametest": ["com.fiw.synapse.gametest.TestStart"]
+  },
+  "depends": {
+    "applied_synapse": "*"
+  }
+}

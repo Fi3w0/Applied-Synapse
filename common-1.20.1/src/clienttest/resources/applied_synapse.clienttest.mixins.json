@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.clienttest.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BlitterMixin", "MouseHandlerAccessor",
+    "LanguageAccess",
+    "PanelAccess",
+    "TooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

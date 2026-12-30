@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:annihilation_plane"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "id": "applied_synapse:harvesting_plane"
+  }
+}

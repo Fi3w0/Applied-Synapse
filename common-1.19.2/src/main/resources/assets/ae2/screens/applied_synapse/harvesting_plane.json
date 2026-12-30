@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "helpTopic": "applied_synapse:harvesting_plane.md",
+  "generatedBackground": {
+    "width": 176,
+    "height": 217
+  }
+}

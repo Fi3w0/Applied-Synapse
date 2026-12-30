@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json"
+  ],
+  "helpTopic": "applied_synapse:rule_filter.md",
+  "generatedBackground": {
+    "width": 256,
+    "height": 232
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 9,
+      "top": 19
+    },
+    "PLAYER_INVENTORY": {
+      "left": 48,
+      "bottom": 84,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 48,
+      "bottom": 26,
+      "grid": "HORIZONTAL"
+    }
+  },
+  "widgets": {
+    "back": {
+      "left": 232,
+      "top": -4,
+      "width": 20,
+      "height": 20
+    },
+    "fromItem": {
+      "left": 28,
+      "top": 18,
+      "width": 34,
+      "height": 18
+    },
+    "fromMod": {
+      "left": 63,
+      "top": 18,
+      "width": 35,
+      "height": 18
+    },
+    "tags": {
+      "left": 8,
+      "top": 50,
+      "width": 80,
+      "height": 74
+    },
+    "tagsScroll": {
+      "left": 90,
+      "top": 51,
+      "width": 7,
+      "height": 72
+    },
+    "rules": {
+      "left": 103,
+      "top": 30,
+      "width": 135,
+      "height": 74
+    },
+    "rulesScroll": {
+      "left": 240,
+      "top": 31,
+      "width": 7,
+      "height": 72
+    },
+    "invert": {
+      "left": 102,
+      "top": 106,
+      "width": 146,
+      "height": 16
+    },
+    "allow": {
+      "left": 8,
+      "top": 126,
+      "width": 62,
+      "height": 16
+    },
+    "kind": {
+      "left": 72,
+      "top": 126,
+      "width": 60,
+      "height": 16
+    },
+    "text": {
+      "left": 135,
+      "top": 128,
+      "width": 94,
+      "height": 12
+    },
+    "add": {
+      "left": 232,
+      "top": 126,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

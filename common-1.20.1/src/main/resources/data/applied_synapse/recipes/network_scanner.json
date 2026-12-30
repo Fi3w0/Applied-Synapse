@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "r": {
+      "item": "ae2:wireless_receiver"
+    },
+    "t": {
+      "item": "ae2:network_tool"
+    },
+    "p": {
+      "item": "ae2:engineering_processor"
+    },
+    "e": {
+      "item": "ae2:energy_cell"
+    }
+  },
+  "pattern": [
+    " r ",
+    "ptp",
+    " e "
+  ],
+  "result": {
+    "item": "applied_synapse:network_scanner"
+  }
+}

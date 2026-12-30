@@ -1,0 +1,152 @@
+package com.fiw.synapse.clienttest;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.fiw.synapse.AppliedSynapse;
+import com.fiw.synapse.clienttest.mixin.MouseHandlerAccessor;
+
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.Registry;
+
+import appeng.client.gui.widgets.IconButton;
+
+/**
+ * Moves an imagined mouse over the whole open screen and reads every tooltip that comes up: it
+ * stays in the window, shows no raw lang key and no cut label of ours, and does not say its
+ * heading twice. A button with only an icon must have one, and must look off when it is off.
+ */
+final class HoverChecks {
+	/** Half a slot, so nothing a player can aim at is missed. */
+	private static final int STEP = 9;
+	/** Toolbars and card slots stand beside the panel. */
+	private static final int MARGIN = 24;
+	/** Shorter headings turn up inside other lines by chance. */
+	private static final int MIN_HEADING = 4;
+	/** Where Minecraft puts a tooltip's first line, in pixels above the mouse. */
+	private static final int ABOVE_MOUSE = 12;
+
+	/** And in pixels right of it, with one for rounding. */
+	private static final int BESIDE_MOUSE = 13;
+
+	/** Runs on the client thread. */
+	static Set<String> faults(TestClient test, AbstractContainerScreen<?> screen) {
+		Set<String> faults = new LinkedHashSet<>();
+		int right = Math.min(screen.width, Panel.left(screen) + Panel.width(screen) + MARGIN);
+		int bottom = Math.min(screen.height, Panel.top(screen) + Panel.height(screen));
+		for (int y = Math.max(0, Panel.top(screen)); y < bottom; y += STEP) {
+			for (int x = Math.max(0, Panel.left(screen) - MARGIN); x < right; x += STEP) {
+				read(screen, tooltip(test, screen, x, y), x, y, faults);
+			}
+		}
+		for (var child : screen.children()) {
+			if (child instanceof IconButton button && button.visible) {
+				String name = "the button " + button.getClass().getSimpleName() + " at " + button.x + ","
+						+ button.y;
+				if (tooltip(test, screen, button.x + button.getWidth() / 2,
+						button.y + button.getHeight() / 2).isEmpty()) {
+					faults.add(name + " has an icon and no tooltip");
+				}
+				if (!button.active && !faded(test, screen, button)) {
+					faults.add(name + " (" + button.getMessage().getString() + ") is off but looks usable");
+				}
+			}
+		}
+		return faults;
+	}
+
+	private static void read(AbstractContainerScreen<?> screen, List<LayoutChecks.Box> lines, int mouseX, int mouseY,
+			Set<String> faults) {
+		boolean tooTall = tooTallForeignItem(screen, lines, mouseX, mouseY);
+		if (!lines.isEmpty() && lines.stream().allMatch(line -> line.left() > mouseX + BESIDE_MOUSE)) {
+			faults.add("tooltip " + lines.get(0) + " stands away from the mouse at " + mouseX + "," + mouseY);
+		}
+		for (int i = 0; i < lines.size(); i++) {
+			var line = lines.get(i);
+			String label = OwnLabels.fault(line.what());
+			if (label != null) {
+				faults.add("tooltip line " + line.what() + " " + label);
+			}
+			// Minecraft starts every tooltip above the mouse, so near the window's top it is cut there.
+			boolean pushedOut = line.top() < 0 && lines.get(0).top() < mouseY - ABOVE_MOUSE;
+			if (!tooTall && (line.left() < 0 || pushedOut || line.right() > screen.width
+					|| line.bottom() > screen.height + 1)) {
+				faults.add("tooltip line " + line + " leaves the window");
+			}
+			String heading = lines.get(0).what();
+			if (i > 0 && heading.length() >= MIN_HEADING && line.what().startsWith(heading)) {
+				faults.add("tooltip says its heading twice: " + line.what());
+			}
+		}
+	}
+
+	/**
+	 * An item of another mod in a slot, whose own tooltip is taller than any window of this size: AE2's
+	 * Acceleration Card lists every machine that takes it, and add-ons bring many.
+	 */
+	private static boolean tooTallForeignItem(AbstractContainerScreen<?> screen, List<LayoutChecks.Box> lines, int mouseX,
+			int mouseY) {
+		double top = lines.stream().mapToDouble(LayoutChecks.Box::top).min().orElse(0);
+		double bottom = lines.stream().mapToDouble(LayoutChecks.Box::bottom).max().orElse(0);
+		int x = mouseX - Panel.left(screen);
+		int y = mouseY - Panel.top(screen);
+		return bottom - top > screen.height - 2 * ABOVE_MOUSE && screen.getMenu().slots.stream()
+				.anyMatch(slot -> slot.isActive() && slot.hasItem() && x >= slot.x - 1 && x < slot.x + 17 && y >= slot.y - 1
+						&& y < slot.y + 17 && !Registry.ITEM.getKey(slot.getItem().getItem()).getNamespace()
+								.equals(AppliedSynapse.MOD_ID));
+	}
+
+	/** The tooltip at a spot given from the panel's corner, in one line. */
+	static String at(TestClient test, int x, int y) {
+		return test.client(() -> {
+			var screen = (AbstractContainerScreen<?>) test.minecraft.screen;
+			return String.join(" ", tooltip(test, screen, Panel.left(screen) + x, Panel.top(screen) + y).stream()
+					.sorted(Comparator.comparingDouble(LayoutChecks.Box::top)).map(LayoutChecks.Box::what).toList());
+		});
+	}
+
+	/** The lines of the tooltip a mouse at this spot brings up; empty without one. */
+	private static List<LayoutChecks.Box> tooltip(TestClient test, AbstractContainerScreen<?> screen, int x, int y) {
+		var state = new RecordingGraphics(test.minecraft);
+		var graphics = state;
+		var mouse = (MouseHandlerAccessor) test.minecraft.mouseHandler;
+		double realX = test.minecraft.mouseHandler.xpos();
+		double realY = test.minecraft.mouseHandler.ypos();
+		moveMouse(test, mouse, x, y);
+		graphics.screen(screen, x, y);
+		mouse.synapse$xpos(realX);
+		mouse.synapse$ypos(realY);
+		int before = LayoutChecks.texts(state).size();
+		graphics.includeTooltips();
+		List<LayoutChecks.Box> all = LayoutChecks.texts(state);
+		return new ArrayList<>(all.subList(before, all.size()));
+	}
+
+	/** Shortened texts ask the game itself where the mouse is. */
+	private static void moveMouse(TestClient test, MouseHandlerAccessor mouse, int x, int y) {
+		var window = test.minecraft.getWindow();
+		mouse.synapse$xpos((x + 0.5) * window.getScreenWidth() / window.getGuiScaledWidth());
+		mouse.synapse$ypos((y + 0.5) * window.getScreenHeight() / window.getGuiScaledHeight());
+	}
+
+	/** Whether something inside the button is drawn see-through, as AE2 does with small buttons that are off. */
+	private static boolean faded(TestClient test, AbstractContainerScreen<?> screen, IconButton button) {
+		var state = new RecordingGraphics(test.minecraft);
+		state.screen(screen, 1, 1);
+		boolean[] found = { false };
+		state.blits.forEach(blit -> {
+			if (blit.color() >>> 24 < 0xC0
+					&& blit.bounds().left() >= button.x - 1 && blit.bounds().right() <= (button.x + button.getWidth()) + 1
+					&& blit.bounds().top() >= button.y - 1 && blit.bounds().bottom() <= (button.y + button.getHeight()) + 4) {
+				found[0] = true;
+			}
+		});
+		return found[0];
+	}
+
+	private HoverChecks() {
+	}
+}

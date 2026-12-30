@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "helpTopic": "applied_synapse:regulator_card.md",
+  "generatedBackground": {
+    "width": 176,
+    "height": 186
+  },
+  "widgets": {
+    "back": {
+      "left": 152,
+      "top": -5,
+      "width": 20,
+      "height": 20
+    },
+    "limit": {
+      "left": 20,
+      "top": 17,
+      "width": 138,
+      "height": 62
+    },
+    "limitInput": {
+      "left": 23,
+      "top": 42,
+      "width": 103,
+      "height": 12
+    }
+  }
+}

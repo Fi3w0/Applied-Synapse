@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:advanced_card",
+    "ae2:logic_processor",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "applied_synapse:rule_filter"
+  }
+}

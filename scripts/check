@@ -1,0 +1,38 @@
+#!/bin/sh
+# The check gate. Run from anywhere; it changes nothing.
+# Exit 0 when clean, 2 when any step fails.
+# Gradle runs on the toolchain: set JAVA_HOME to a JDK 25 if the default java is older
+# (Gradle itself needs 17 or newer, and foojay fetches the JDK 25 the modules ask for).
+set -eu
+
+cd "$(dirname "$0")/.."
+. scripts/target.sh
+
+CHECKS=0
+
+run() {
+    label=$1
+    shift
+    CHECKS=$((CHECKS + 1))
+    printf 'check: %s\n' "$label"
+    "$@" || {
+        printf 'check: %s failed\n' "$label" >&2
+        exit 2
+    }
+}
+
+gradle() {
+    nice -n 10 sh gradlew --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" "$@"
+}
+
+run archcheck python3 scripts/archcheck.py
+run langcheck python3 scripts/langcheck.py "${target%-fabric}"
+run core-test gradle -q :core:test
+run build gradle -q :$module:build
+
+if [ "$CHECKS" -eq 0 ]; then
+    printf 'check: no checks configured\n' >&2
+    exit 2
+fi
+
+printf 'check: ok\n'

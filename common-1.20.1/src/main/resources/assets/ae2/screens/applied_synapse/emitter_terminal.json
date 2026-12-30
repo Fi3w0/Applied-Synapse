@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json"
+  ],
+  "helpTopic": "applied_synapse:emitter_terminal.md",
+  "generatedBackground": {
+    "width": 256,
+    "height": 206
+  },
+  "widgets": {
+    "search": {
+      "left": 8,
+      "top": 18,
+      "width": 128,
+      "height": 12
+    },
+    "list": {
+      "left": 8,
+      "top": 33,
+      "width": 230,
+      "height": 110
+    },
+    "listScroll": {
+      "left": 240,
+      "top": 34,
+      "width": 7,
+      "height": 108
+    },
+    "name": {
+      "left": 8,
+      "top": 157,
+      "width": 88,
+      "height": 12
+    },
+    "threshold": {
+      "left": 99,
+      "top": 157,
+      "width": 58,
+      "height": 12
+    },
+    "upper": {
+      "left": 160,
+      "top": 157,
+      "width": 44,
+      "height": 12
+    },
+    "save": {
+      "left": 207,
+      "top": 155,
+      "width": 41,
+      "height": 16
+    },
+    "bulk": {
+      "left": 8,
+      "top": 185,
+      "width": 90,
+      "height": 12
+    },
+    "bulkApply": {
+      "left": 102,
+      "top": 183,
+      "width": 146,
+      "height": 16
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "ae2:block/interface",
+  "sheet": "applied_synapse:block/me_security_station"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    6,
+    7.5
+   ],
+   "to": [
+    11,
+    10,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.5,
+      4.0,
+      12.0,
+      5.0
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      10.5,
+      4.0,
+      12.0,
+      5.0
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      12.0,
+      4.0,
+      12.25,
+      5.0
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      12.0,
+      4.0,
+      12.25,
+      5.0
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      12.25,
+      4.0,
+      13.75,
+      4.25
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      12.25,
+      4.0,
+      13.75,
+      4.25
+     ],
+     "texture": "#sheet"
+    }
+   }
+  }
+ ]
+}

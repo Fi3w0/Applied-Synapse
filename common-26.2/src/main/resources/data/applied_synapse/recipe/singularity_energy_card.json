@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "applied_synapse:dense_energy_card",
+    "applied_synapse:dense_energy_card",
+    "applied_synapse:dense_energy_card",
+    "applied_synapse:dense_energy_card",
+    "ae2:singularity",
+    "ae2:engineering_processor"
+  ],
+  "result": {
+    "id": "applied_synapse:singularity_energy_card"
+  }
+}

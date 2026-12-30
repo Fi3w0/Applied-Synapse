@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../common/common.json"
+  ],
+  "helpTopic": "applied_synapse:crafting_queue.md",
+  "generatedBackground": {
+    "width": 256,
+    "height": 194
+  },
+  "widgets": {
+    "search": {
+      "left": 8,
+      "top": 18,
+      "width": 118,
+      "height": 12
+    },
+    "craftables": {
+      "left": 8,
+      "top": 33,
+      "width": 110,
+      "height": 110
+    },
+    "craftablesScroll": {
+      "left": 120,
+      "top": 34,
+      "width": 7,
+      "height": 108
+    },
+    "queue": {
+      "left": 134,
+      "top": 33,
+      "width": 105,
+      "height": 110
+    },
+    "queueScroll": {
+      "left": 241,
+      "top": 34,
+      "width": 7,
+      "height": 108
+    },
+    "amount": {
+      "left": 8,
+      "top": 148,
+      "width": 57,
+      "height": 12
+    },
+    "enqueue": {
+      "left": 69,
+      "top": 146,
+      "width": 59,
+      "height": 16
+    },
+    "moveUp": {
+      "left": 134,
+      "top": 146,
+      "width": 16,
+      "height": 16
+    },
+    "moveDown": {
+      "left": 152,
+      "top": 146,
+      "width": 16,
+      "height": 16
+    },
+    "cancel": {
+      "left": 170,
+      "top": 146,
+      "width": 16,
+      "height": 16
+    },
+    "clear": {
+      "left": 232,
+      "top": 146,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

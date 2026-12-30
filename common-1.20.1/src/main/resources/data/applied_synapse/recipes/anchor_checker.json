@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "i": {
+      "tag": "forge:ingots/iron"
+    },
+    "f": {
+      "item": "ae2:fluix_crystal"
+    },
+    "c": {
+      "item": "minecraft:compass"
+    },
+    "p": {
+      "item": "ae2:calculation_processor"
+    }
+  },
+  "pattern": [
+    " f ",
+    "ici",
+    " p "
+  ],
+  "result": {
+    "item": "applied_synapse:anchor_checker"
+  }
+}

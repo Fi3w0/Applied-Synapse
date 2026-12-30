@@ -1,0 +1,43 @@
+#!/bin/sh
+# Every client scenario, split over several game clients at once.
+# Usage: scripts/clienttest-shards [version] [shares] [language]   (default: 3 en_us)
+# Exit 0 when every share passed. Share N writes to $module/run/clienttestN/.
+# Each client takes about 4 GB of memory.
+set -u
+
+cd "$(dirname "$0")/.."
+. scripts/target.sh
+shares=${1:-3}
+lang=${2:-en_us}
+root=$module/run
+nice -n 10 sh gradlew -q --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" :$module:clienttestClasses || exit 1
+
+pids=
+i=1
+while [ "$i" -le "$shares" ]; do
+    mkdir -p "$root/clienttest$i"
+    log="$root/clienttest$i/logs/latest.log"
+    rm -f "$log"
+    CLIENTTEST_SHARD=$i scripts/clienttest "$target" "all_${i}_$shares" "$lang" > "$root/clienttest$i/run.log" 2>&1 &
+    pids="$pids $!"
+    # Gradle writes the game's arguments to one shared file: the next share waits until this
+    # game has read them.
+    tries=0
+    while [ ! -s "$log" ] && [ "$tries" -lt 240 ]; do
+        sleep 0.5
+        tries=$((tries + 1))
+    done
+    i=$((i + 1))
+done
+
+failed=0
+for pid in $pids; do
+    wait "$pid" || failed=1
+done
+i=1
+while [ "$i" -le "$shares" ]; do
+    echo "== share $i"
+    cat "$root/clienttest$i/clienttest-result.txt" 2>/dev/null || tail -n 5 "$root/clienttest$i/run.log"
+    i=$((i + 1))
+done
+exit "$failed"

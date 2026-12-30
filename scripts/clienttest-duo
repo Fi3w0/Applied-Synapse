@@ -1,0 +1,46 @@
+#!/bin/sh
+# Two real clients in one world: one opens its world on this machine's own address, the other
+# joins it, and both use the same devices.
+# Usage: scripts/clienttest-duo [version] [numbers|rights|all] [language]   (default: all en_us)
+# "numbers" and "rights" are two pairs that run side by side, in $module/run/clienttest94/
+# to clienttest97/. A client takes about 4 GB of memory. Exit 0 when every client passed.
+set -u
+
+cd "$(dirname "$0")/.."
+. scripts/target.sh
+root=$module/run
+lang=${2:-en_us}
+case ${1:-all} in
+    all) parts="numbers rights" ;;
+    numbers | rights) parts=$1 ;;
+    *) echo "clienttest-duo: no part named $1" >&2; exit 1 ;;
+esac
+meeting=$(mktemp -d "${TMPDIR:-/tmp}/synapse-duo.XXXXXX") || exit 1
+trap 'rm -rf "$meeting"' EXIT
+trap 'exit 1' INT TERM
+nice -n 10 sh gradlew -q --parallel --max-workers="$(getconf _NPROCESSORS_ONLN)" :$module:clienttestClasses || exit 1
+
+pids=
+shards=
+# One client in the background: <scenario> <shard> <port> <player name> <folder to meet in>.
+start() {
+    mkdir -p "$root/clienttest$2" "$5"
+    CLIENTTEST_ARGS="${CLIENTTEST_ARGS:-} -Pport=$3 -Pmeeting=$5 -Pplayer=$4" CLIENTTEST_SHARD=$2 \
+        scripts/clienttest "$target" "$1" "$lang" > "$root/clienttest$2/run.log" 2>&1 &
+    pids="$pids $!"
+    shards="$shards $2"
+}
+for part in $parts; do
+    first=94
+    [ "$part" = rights ] && first=96
+    start "duo_${part}_host" "$first" "255$first" Dev "$meeting/$part"
+    start "duo_${part}_guest" "$((first + 1))" "255$first" Guest "$meeting/$part"
+done
+failed=0
+for pid in $pids; do
+    wait "$pid" || failed=1
+done
+for shard in $shards; do
+    cat "$root/clienttest$shard/clienttest-result.txt" 2>/dev/null || tail -n 5 "$root/clienttest$shard/run.log"
+done
+exit "$failed"

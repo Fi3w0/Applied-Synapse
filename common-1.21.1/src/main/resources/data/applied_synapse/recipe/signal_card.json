@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:advanced_card"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:quantum_entangled_singularity"
+    }
+  ],
+  "result": {
+    "id": "applied_synapse:signal_card"
+  }
+}

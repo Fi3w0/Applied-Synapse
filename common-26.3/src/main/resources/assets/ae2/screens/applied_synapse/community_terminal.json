@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["../terminals/base_terminal.json"],
+  "helpTopic": "applied_synapse:community_terminal.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.applied_synapse.community_terminal.title"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "terminalStyle": {
+    "supportsAutoCrafting": true
+  },
+  "widgets": {
+    "search": {
+      "left": 62,
+      "top": 4,
+      "width": 63,
+      "height": 12
+    },
+    "communityLog": {
+      "left": 149,
+      "top": -5,
+      "hideEdge": false,
+      "width": 20,
+      "height": 20
+    },
+    "communitySettings": {
+      "left": 127,
+      "top": -5,
+      "hideEdge": false,
+      "width": 20,
+      "height": 20
+    }
+  }
+}

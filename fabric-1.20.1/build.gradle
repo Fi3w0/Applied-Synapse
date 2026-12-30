@@ -1,0 +1,278 @@
+plugins {
+	id 'java-library'
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+// Minecraft, loader and Java versions of this target are in this module's gradle.properties.
+
+evaluationDependsOn(':core')
+def coreMain = project(':core').sourceSets.main
+
+base {
+	archivesName = "${archives_base_name}-fabric-${minecraft_version}"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.compilerArgs += ['-Xmaxerrs', '2000']
+}
+
+// Minecraft code shared with Forge 1.20.1, compiled into one source set as on Forge.
+def common = rootProject.file("common-${minecraft_version}")
+sourceSets.main {
+	java.srcDir new File(common, 'src/main/java')
+	java.srcDir new File(common, 'src/client/java')
+	// Settings: Forge's own config classes, which Forge Config API Port brings to Fabric.
+	java.srcDir new File(common, 'src/config/java')
+	// Optional mods both loaders have.
+	java.srcDir new File(common, 'src/integration/java')
+	resources.srcDir new File(common, 'src/main/resources')
+}
+
+// Game tests run on a dedicated server (runGameTestServer), client tests in a real client
+// (runClientTest, through scripts/clienttest). Part of dev runs, never of the jar.
+// Forge shares all but a few classes.
+sourceSets {
+	gametest
+	clienttest
+	[gametest, clienttest].each {
+		it.java.srcDir new File(common, "src/${it.name}/java")
+		it.resources.srcDir new File(common, "src/${it.name}/resources")
+		it.compileClasspath += main.output + main.compileClasspath + coreMain.output
+		it.runtimeClasspath += main.output + main.runtimeClasspath + coreMain.output
+	}
+	clienttest.compileClasspath += gametest.output
+	clienttest.runtimeClasspath += gametest.output
+}
+
+loom {
+	accessWidenerPath = file('src/main/resources/applied_synapse.accesswidener')
+	mixin.defaultRefmapName = 'applied_synapse.refmap.json'
+
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+			sourceSet coreMain
+		}
+		applied_synapse_gametest {
+			sourceSet sourceSets.gametest
+		}
+		applied_synapse_clienttest {
+			sourceSet sourceSets.clienttest
+		}
+	}
+
+	runs {
+		client {
+			runDir 'run/client'
+		}
+
+		server {
+			runDir 'run/server' + providers.gradleProperty('shard').getOrElse('')
+		}
+
+		clientTest {
+			client()
+			source sourceSets.clienttest
+			runDir 'run/clienttest' + providers.gradleProperty('shard').getOrElse('')
+			property 'applied_synapse.clienttest', providers.gradleProperty('part').getOrElse('all')
+			property 'applied_synapse.clienttest.port', providers.gradleProperty('port').getOrElse('25590')
+			property 'applied_synapse.clienttest.lang', providers.gradleProperty('lang').getOrElse('en_us')
+			property 'applied_synapse.clienttest.unicode', providers.gradleProperty('unicode').getOrElse('false')
+			// Loom brings a newer LWJGL than the game's own, which Sodium refuses.
+			property 'sodium.checks.issue2561', 'false'
+			property 'applied_synapse.clienttest.meeting', providers.gradleProperty('meeting').getOrElse('')
+			programArgs '--username', providers.gradleProperty('player').getOrElse('Dev')
+		}
+
+		gameTestServer {
+			server()
+			source sourceSets.gametest
+			runDir 'run/gametest' + providers.gradleProperty('shard').getOrElse('')
+			property 'fabric-api.gametest'
+			property 'applied_synapse.perf', providers.gradleProperty('perf').getOrElse('false')
+			property 'applied_synapse.gametest.share', providers.gradleProperty('share').getOrElse('')
+			property 'applied_synapse.tests', providers.gradleProperty('tests').getOrElse('*')
+		}
+	}
+}
+
+repositories {
+	maven {
+		name = 'ModMaven'
+		url = 'https://modmaven.dev/'
+		content { includeGroup 'appeng' }
+	}
+	maven {
+		name = 'Fuzs Mod Resources'
+		url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+		content { includeGroup 'fuzs.forgeconfigapiport' }
+	}
+	maven {
+		name = 'FTB'
+		url = 'https://maven.ftb.dev/releases'
+		content { includeGroup 'dev.ftb.mods' }
+	}
+	maven {
+		name = 'BlameJared'
+		url = 'https://maven.blamejared.com'
+		content { includeGroup 'info.journeymap' }
+	}
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	implementation project(':core')
+	modImplementation "appeng:appliedenergistics2-fabric:${ae2_version}"
+	// AE2 carries it inside its jar, which a dev run does not open.
+	modLocalRuntime("teamreborn:energy:${energy_version}") { transitive = false }
+	modCompileOnly("teamreborn:energy:${energy_version}") { transitive = false }
+	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}"
+
+	// Optional integrations (isolated adapters, never bundled). In a dev run with -Paddons=jade,jei or true.
+	def playing = gradle.startParameter.taskNames.any { it.tokenize(':').last() == 'runClient' }
+	// Not Jade and ExtendedAE at once: in a development run Jade stops at a text ExtendedAE lacks.
+	def wanted = (playing && addons == 'false' ? 'xaeros-minimap,jade,jei,modmenu'
+			: addons == 'true' ? 'extended-ae,jei' : addons).split(',')*.trim()
+	["extended-ae:${extended_ae_version}", "glodium:${glodium_version}", "jade:${jade_version}", "jei:${jei_version}",
+			"journeymap:${journeymap_version}", "xaeros-minimap:${xaero_minimap_version}", "modmenu:${modmenu_version}",
+			"architectury-api:${architectury_version}"].each {
+		modCompileOnly("maven.modrinth:${it}") { transitive = false }
+	}
+	modCompileOnly("info.journeymap:journeymap-api-fabric:${journeymap_api_version}") { transitive = false }
+	["ftb-chunks-fabric:${ftb_chunks_version}", "ftb-library-fabric:${ftb_library_version}",
+			"ftb-teams-fabric:${ftb_teams_version}"].each {
+		modCompileOnly("dev.ftb.mods:${it}") { transitive = false }
+		if ('ftbchunks' in wanted) {
+			modLocalRuntime("dev.ftb.mods:${it}") { transitive = false }
+		}
+	}
+	def needs = ['ftbchunks': ['architectury-api'], 'extended-ae': ['glodium'], 'xaero': ['xaeros-minimap'], 'jei': ['mezzconfig'], 'sodium': ['indium']]
+	def loaded = (wanted + wanted.collectMany { needs[it] ?: [] }) as Set
+	["extended-ae:${extended_ae_version}", "glodium:${glodium_version}", "jade:${jade_version}", "jei:${jei_version}",
+			"journeymap:${journeymap_version}", "xaeros-minimap:${xaero_minimap_version}", "modmenu:${modmenu_version}",
+			"architectury-api:${architectury_version}", "appleskin:${appleskin_version}", "sodium:${sodium_version}",
+			"iris:${iris_version}", "mezzconfig:${mezzconfig_version}", "indium:${indium_version}"].each {
+		if (it.tokenize(':')[0] in loaded) {
+			modLocalRuntime("maven.modrinth:${it}") { transitive = false }
+		}
+	}
+	// -PextraMods=<folder> runs next to the jars in it, for mods named nowhere here.
+	if (project.hasProperty('extraMods')) {
+		modLocalRuntime fileTree(dir: project.property('extraMods'), include: '*.jar')
+	}
+	if ('ae2wtlib' in wanted) {
+		// AE2WTLib with the libraries it asks for.
+		wireless_terminals.split(',')*.trim().each { modLocalRuntime("maven.modrinth:${it}") { transitive = false } }
+	}
+	// Some bring their libraries inside their own jar, where a development run does not look. Fetched by hand, as Loom
+	// allows no lookups yet at this point.
+	["extended-ae:${extended_ae_version}", "journeymap:${journeymap_version}", "xaeros-minimap:${xaero_minimap_version}",
+			"appleskin:${appleskin_version}", "jade:${jade_version}", "sodium:${sodium_version}",
+			"iris:${iris_version}"].each {
+		def (name, version) = it.tokenize(':')
+		if (!(name in loaded)) {
+			return
+		}
+		def inside = file(".gradle/inside/${name}-${version}")
+		if (!inside.exists()) {
+			def whole = file(".gradle/inside/${name}.jar")
+			whole.parentFile.mkdirs()
+			whole.bytes = uri("https://api.modrinth.com/maven/maven/modrinth/${name}/${version}/${name}-${version}.jar").toURL().bytes
+			inside.mkdirs()
+			copy {
+				from(zipTree(whole)) { include 'META-INF/jars/*.jar' }
+				eachFile { path = it.name }
+				includeEmptyDirs = false
+				into inside
+			}
+			whole.delete()
+		}
+		modLocalRuntime fileTree(inside) { include '*.jar' }
+	}
+}
+
+processResources {
+	filteringCharset = 'UTF-8'
+	def replaceProperties = [
+			mod_id                       : mod_id,
+			mod_name                     : mod_name,
+			mod_description              : mod_description,
+			mod_author                   : mod_author,
+			mod_license                  : mod_license,
+			mod_version                  : mod_version,
+			minecraft_version            : minecraft_version,
+			java_version                 : java_version,
+			fabric_loader_min_version    : fabric_loader_min_version,
+			fabric_api_min_version       : fabric_api_min_version,
+			ae2_version                  : ae2_version,
+			forge_config_api_port_version: forge_config_api_port_version
+	]
+	inputs.properties replaceProperties
+	filesMatching('fabric.mod.json') {
+		expand replaceProperties
+	}
+	// The common tags have other names here. Ours are under this module's data/c.
+	exclude 'data/forge/**', 'data/curios/**'
+	// This module has its own page about tags.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	filesMatching(['assets/applied_synapse/lang/*.json', 'assets/applied_synapse/ae2guide/**/*.md']) {
+		filter { line -> line.replace('forge:', 'c:') }
+	}
+	filesMatching('data/applied_synapse/recipes/*.json') {
+		filter { line -> line.replace('forge:ingots/iron', 'c:iron_ingots') }
+	}
+}
+
+sourcesJar {
+	// The page about tags again.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+	from coreMain.output
+
+	def modId = mod_id
+	inputs.property 'modId', modId
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_${modId}" }
+	}
+}
+
+// A new world for each run. Fabric keeps it beside the game, where saving 580 test sites takes minutes on a
+// disk, so -PtestWorld puts it somewhere else.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+	def game = file('run/gametest' + providers.gradleProperty('shard').getOrElse(''))
+	def world = providers.gradleProperty('testWorld').getOrNull()
+	doFirst {
+		def here = new File(game, 'world')
+		if (java.nio.file.Files.isSymbolicLink(here.toPath())) {
+			here.delete()
+		} else {
+			here.deleteDir()
+		}
+		game.mkdirs()
+		new File(game, 'eula.txt').text = 'eula=true\n'
+		if (world != null) {
+			new File(world).mkdirs()
+			java.nio.file.Files.createSymbolicLink(here.toPath(), new File(world).toPath())
+		}
+	}
+}
+
+tasks.withType(JavaExec).configureEach {
+	if (name == 'runServer') standardInput = System.in
+}

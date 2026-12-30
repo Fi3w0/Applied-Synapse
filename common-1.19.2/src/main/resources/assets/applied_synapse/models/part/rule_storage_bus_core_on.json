@@ -1,0 +1,32 @@
+{
+ "textures": {
+  "core": "applied_synapse:part/rule_core_storage",
+  "particle": "applied_synapse:part/rule_core_storage"
+ },
+ "elements": [
+  {
+   "from": [
+    6.0,
+    6.0,
+    -0.02
+   ],
+   "to": [
+    10.0,
+    10.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "texture": "#core",
+     "emissivity": 15
+    }
+   }
+  }
+ ]
+}

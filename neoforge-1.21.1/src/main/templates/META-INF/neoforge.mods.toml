@@ -1,0 +1,80 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+# Placeholders are filled from the Gradle properties (see generateModMetadata in build.gradle).
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_author}"
+logoFile="applied_synapse_icon.png"
+logoBlur=true
+description='''
+${mod_description}
+'''
+
+# Access log and craft history hooks into AE2.
+[[mixins]]
+    config="applied_synapse.mixins.json"
+
+# The craft history of Advanced AE's Quantum Computer, only next to that mod.
+[[mixins]]
+    config="applied_synapse.advanced_ae.mixins.json"
+    requiredMods=["advanced_ae"]
+
+# The terminal in the ring for AE2WTLib's keys, magnet and restock, only next to that mod.
+[[mixins]]
+    config="applied_synapse.ae2wtlib.mixins.json"
+    requiredMods=["ae2wtlib"]
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neoforge_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    type="required"
+    versionRange="${ae2_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="guideme"
+    type="required"
+    versionRange="[${guideme_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The ring also fits Curios' ring slot. Curios is optional.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="optional"
+    versionRange="[9.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional client-only minimap integrations.
+[[dependencies.${mod_id}]]
+    modId="ftbchunks"
+    type="optional"
+    versionRange="[2101.1.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="journeymap"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="CLIENT"

@@ -1,0 +1,21 @@
+plugins {
+	// Declared once so every module uses the same plugin version (set in gradle.properties).
+	// see https://projects.neoforged.net/neoforged/moddevgradle for new versions
+	id 'net.neoforged.moddev' version "${moddev_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}
+
+allprojects {
+	group = maven_group
+	version = mod_version
+}
+
+subprojects {
+	repositories {
+		mavenCentral()
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+	}
+}

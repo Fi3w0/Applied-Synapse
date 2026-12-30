@@ -1,0 +1,31 @@
+{
+  "parent": "applied_synapse:main/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "applied_synapse:me_security_station"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "applied_synapse:me_security_station"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.security_station.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.security_station.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

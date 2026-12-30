@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "applied_synapse:block/me_security_station"
+    },
+    "powered=true": {
+      "model": "applied_synapse:block/me_security_station_on"
+    }
+  }
+}

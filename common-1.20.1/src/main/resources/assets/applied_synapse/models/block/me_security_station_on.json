@@ -1,0 +1,304 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "ae2:block/interface",
+  "sheet": "applied_synapse:block/me_security_station",
+  "lamp": "applied_synapse:block/me_security_station_lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      4.0
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      8.0,
+      0.0,
+      12.0,
+      4.0
+     ],
+     "texture": "#sheet",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    1.92,
+    4,
+    1.92
+   ],
+   "to": [
+    14.08,
+    9,
+    14.08
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.02,
+      0.02,
+      14.98,
+      1.23
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      12.02,
+      0.02,
+      14.98,
+      1.23
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      12.02,
+      0.02,
+      14.98,
+      1.23
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      12.02,
+      0.02,
+      14.98,
+      1.23
+     ],
+     "texture": "#sheet"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    9,
+    1
+   ],
+   "to": [
+    15,
+    11,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.02,
+      4.02,
+      3.48,
+      4.48
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      0.02,
+      4.02,
+      3.48,
+      4.48
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      0.02,
+      4.02,
+      3.48,
+      4.48
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      0.02,
+      4.02,
+      3.48,
+      4.48
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      3.5,
+      4.0,
+      7.0,
+      7.5
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      4.0,
+      10.5,
+      7.5
+     ],
+     "texture": "#sheet"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    11,
+    4
+   ],
+   "to": [
+    12,
+    11.02,
+    12
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#lamp",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    6,
+    1.9
+   ],
+   "to": [
+    10,
+    7,
+    14.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#lamp",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "south": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#lamp",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    1.9,
+    6,
+    6
+   ],
+   "to": [
+    14.1,
+    7,
+    10
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#lamp",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "east": {
+     "uv": [
+      0.02,
+      0.02,
+      3.98,
+      0.98
+     ],
+     "texture": "#lamp",
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

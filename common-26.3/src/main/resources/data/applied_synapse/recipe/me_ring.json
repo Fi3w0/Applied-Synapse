@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "minecraft:gold_ingot",
+    "e": "ae2:engineering_processor",
+    "p": "ae2:fluix_pearl",
+    "w": "ae2:wireless_receiver"
+  },
+  "pattern": [
+    "gpg",
+    "e e",
+    "gwg"
+  ],
+  "result": {
+    "id": "applied_synapse:me_ring"
+  }
+}

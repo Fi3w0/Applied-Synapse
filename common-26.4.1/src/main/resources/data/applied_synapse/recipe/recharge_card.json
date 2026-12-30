@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:advanced_card",
+    "ae2:wireless_receiver",
+    "ae2:energy_cell"
+  ],
+  "result": {
+    "id": "applied_synapse:recharge_card"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "model": {
+    "type": "ae2:composite",
+    "models": [
+      {
+        "type": "ae2:model",
+        "model": "ae2:part/export_bus_base"
+      },
+      {
+        "type": "ae2:status_indicator",
+        "active": "applied_synapse:part/rule_export_bus_core_on",
+        "powered": "applied_synapse:part/rule_export_bus_core_off",
+        "unpowered": "applied_synapse:part/rule_export_bus_core_off"
+      },
+      {
+        "type": "ae2:status_indicator",
+        "active": "ae2:part/export_bus_has_channel",
+        "powered": "ae2:part/export_bus_on",
+        "unpowered": "ae2:part/export_bus_off"
+      }
+    ]
+  }
+}

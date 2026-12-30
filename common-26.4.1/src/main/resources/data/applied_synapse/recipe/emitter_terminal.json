@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#ae2:illuminated_panel",
+    "ae2:calculation_processor",
+    "ae2:level_emitter"
+  ],
+  "result": {
+    "id": "applied_synapse:emitter_terminal"
+  }
+}

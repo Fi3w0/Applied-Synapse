@@ -1,0 +1,59 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+# Placeholders are filled from the Gradle properties (see generateModMetadata in build.gradle).
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_author}"
+logoFile="applied_synapse_icon.png"
+logoBlur=true
+description='''
+${mod_description}
+'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="[${forge_min_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    mandatory=true
+    versionRange="${ae2_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+# The ring also fits Curios' ring slot. Curios is optional. Its versions start with Minecraft's here.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    mandatory=false
+    versionRange="[1.19.2-5.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional client-only minimap integrations.
+[[dependencies.${mod_id}]]
+    modId="ftbchunks"
+    mandatory=false
+    versionRange="[1902.3.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="journeymap"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="CLIENT"

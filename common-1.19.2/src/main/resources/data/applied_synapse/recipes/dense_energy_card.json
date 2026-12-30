@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:energy_card"
+    },
+    {
+      "item": "ae2:energy_card"
+    },
+    {
+      "item": "ae2:energy_card"
+    },
+    {
+      "item": "ae2:energy_card"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    }
+  ],
+  "result": {
+    "item": "applied_synapse:dense_energy_card"
+  }
+}

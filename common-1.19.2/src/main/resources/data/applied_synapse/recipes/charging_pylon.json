@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "ae2:charger"
+    },
+    "e": {
+      "item": "ae2:energy_cell"
+    },
+    "f": {
+      "item": "ae2:fluix_crystal"
+    },
+    "i": {
+      "tag": "forge:ingots/iron"
+    },
+    "w": {
+      "item": "ae2:wireless_receiver"
+    }
+  },
+  "pattern": [
+    "fwf",
+    "ici",
+    "iei"
+  ],
+  "result": {
+    "item": "applied_synapse:charging_pylon"
+  }
+}

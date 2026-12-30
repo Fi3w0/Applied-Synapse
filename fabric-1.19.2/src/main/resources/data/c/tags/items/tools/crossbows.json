@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:crossbow",
+    {
+      "id": "#c:crossbows_tools",
+      "required": false
+    },
+    {
+      "id": "#c:crossbows",
+      "required": false
+    }
+  ]
+}

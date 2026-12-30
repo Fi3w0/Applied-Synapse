@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:quartz",
+    {
+      "id": "#c:quartz_gems",
+      "required": false
+    },
+    {
+      "id": "#c:quartz",
+      "required": false
+    },
+    {
+      "id": "#c:quartzs",
+      "required": false
+    }
+  ]
+}

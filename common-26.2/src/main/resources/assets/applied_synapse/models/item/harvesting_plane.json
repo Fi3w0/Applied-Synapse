@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/annihilation_plane",
+  "textures": {
+    "plane": "applied_synapse:part/harvesting_plane_on",
+    "particle": "applied_synapse:part/harvesting_plane"
+  }
+}

@@ -1,0 +1,84 @@
+#!/bin/sh
+# The "remote" and "remote_devices" client scenarios against a real dedicated server, both started here.
+# Usage: scripts/clienttest-server [version] [language]
+# The server runs in $module/run/server90/ with a new flat world on port 25590 and
+# gives each player an ME Ring once; ours is its operator. Exit 0 when the client passed and the server log is clean.
+# CLIENTTEST_SERVER_SHARD=92 uses server92/, clienttest93/ and port 25592, to run several at once.
+set -u
+
+cd "$(dirname "$0")/.."
+repo=$PWD
+. scripts/target.sh
+shard=${CLIENTTEST_SERVER_SHARD:-90}
+case $shard in
+    *[!0-9]* | ???*) echo "clienttest-server: bad shard: $shard" >&2; exit 1 ;;
+esac
+port=$((25500 + shard))
+dir="$repo/$module/run/server$shard"
+. scripts/run-turn.sh
+pack="$dir/world/datapacks/clienttest"
+rm -rf "$dir/world" "$dir/logs"
+# Minecraft 1.20.1 and older have these folders in the plural.
+plural=
+case $target in 1.20.1* | 1.19.2*) plural=s ;; esac
+mkdir -p "$pack/data/clienttest/advancement$plural" "$pack/data/clienttest/function$plural"
+echo "eula=true" > "$dir/eula.txt"
+echo "server-port=$port" > "$dir/server.properties"
+cat >> "$dir/server.properties" <<'P'
+online-mode=false
+level-type=minecraft\:flat
+generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains"}
+spawn-protection=0
+view-distance=6
+P
+# Offline players have an id made from their name; this one is that of "Dev".
+echo '[{"uuid":"380df991-f603-344c-a090-369bad2a924a","name":"Dev","level":4,"bypassesPlayerLimit":false}]' > "$dir/ops.json"
+if [ "${target%-fabric}" = "1.19.2" ]; then
+    echo '{"pack":{"description":"client test","pack_format":10}}' > "$pack/pack.mcmeta"
+elif [ -n "$plural" ]; then
+    echo '{"pack":{"description":"client test","pack_format":15}}' > "$pack/pack.mcmeta"
+elif [ "$target" = "1.21.1" ]; then
+    echo '{"pack":{"description":"client test","pack_format":48}}' > "$pack/pack.mcmeta"
+else
+    echo '{"pack":{"description":"client test","min_format":101,"max_format":200}}' > "$pack/pack.mcmeta"
+fi
+echo '{"criteria":{"joined":{"trigger":"minecraft:tick"}},"rewards":{"function":"clienttest:ring"}}' \
+    > "$pack/data/clienttest/advancement$plural/joined.json"
+echo 'give @s applied_synapse:me_ring' > "$pack/data/clienttest/function$plural/ring.mcfunction"
+
+turn "$dir"
+nice -n 10 sh gradlew --no-daemon :$module:runServer -Pshard="$shard" ${CLIENTTEST_ARGS:-} > "$dir/run.log" 2>&1 &
+stop() {
+    # Ending Gradle ends the game it started; on Linux the server is also found by its folder.
+    pkill -TERM -f "runServer -Pshard=$shard" 2>/dev/null
+    for process in /proc/[0-9]*; do
+        [ "$(readlink "$process/cwd" 2>/dev/null)" = "$dir" ] && kill "${process#/proc/}" 2>/dev/null
+    done
+}
+trap stop EXIT INT TERM
+tries=0
+until grep -q 'For help, type' "$dir/logs/latest.log" 2>/dev/null; do
+    tries=$((tries + 1))
+    if [ "$tries" -gt 180 ]; then
+        echo "clienttest-server: the server did not start" >&2
+        tail -n 20 "$dir/run.log" >&2
+        exit 1
+    fi
+    sleep 1
+done
+CLIENTTEST_ARGS="${CLIENTTEST_ARGS:-} -Pport=$port" CLIENTTEST_SHARD=$((shard + 1)) scripts/clienttest "$target" remote,remote_devices "${1:-en_us}"
+result=$?
+# Advanced AE and ExtendedAE ship data files for optional mods that are not here; not ours to fix.
+others="Couldn't parse data file 'advanced_ae:|Parsing error loading recipe advanced_ae:|extendedae:blocks/ex_emc_interface"
+# On 1.20.1 also a tag of theirs and a client class one of them asks for.
+others="$others|curios:curio as it is missing following references: advanced_ae:|expatternprovider:blocks/ex_emc_interface"
+others="$others|DISTXFORM.*ModelBakery for invalid dist|loading recipe extendedae:u_terminal/"
+case ${CLIENTTEST_ARGS:-} in
+    # The Import/Export Card lists a mixin for a client screen among those for both sides.
+    *ae2-import-export-card*) others="$others|DISTXFORM.*AbstractContainerScreen which is not present" ;;
+esac
+if grep -E '(ERROR|FATAL)\]' "$dir/logs/latest.log" | grep -vE "$others"; then
+    echo "clienttest-server: errors in the server log" >&2
+    result=1
+fi
+exit "$result"

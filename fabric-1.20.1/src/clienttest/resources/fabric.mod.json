@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "applied_synapse_clienttest",
+  "version": "1.0.0",
+  "name": "Applied Synapse client tests",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.fiw.synapse.clienttest.ClientLoader"],
+    "jei_mod_plugin": ["com.fiw.synapse.clienttest.JeiView"]
+  },
+  "mixins": [
+    "applied_synapse.clienttest.mixins.json",
+    "applied_synapse.clienttest.fabric.mixins.json"
+  ],
+  "depends": {
+    "applied_synapse": "*"
+  }
+}

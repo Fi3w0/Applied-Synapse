@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "max_lines": 400,
+  "sources": [
+    "**/*.java",
+    "**/*.kt"
+  ],
+  "size_exempt": [
+    "**/src/test/**"
+  ],
+  "ratchet": {},
+  "boundaries": [
+    {
+      "name": "core has no Minecraft, loader, AE2 or GuideME code",
+      "paths": [
+        "core/**/*.java",
+        "core/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(static\\s+)?(net\\.minecraft|com\\.mojang|net\\.fabricmc|net\\.neoforged|net\\.minecraftforge|appeng|guideme)\\b"
+      ]
+    },
+    {
+      "name": "common code has no loader-specific code",
+      "paths": [
+        "common*/src/main/**/*.java",
+        "common*/src/client/**/*.java"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(net\\.fabricmc|net\\.neoforged|net\\.minecraftforge)\\b"
+      ]
+    },
+    {
+      "name": "common main code has no client code",
+      "paths": [
+        "common*/src/main/**/*.java",
+        "common*/src/main/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(static\\s+)?net\\.minecraft\\.client\\b",
+        "^(?!\\s*(//|\\*|/\\*)).*\\bnet\\.minecraft\\.client\\."
+      ]
+    }
+  ],
+  "forbid": [
+    {
+      "name": "test players join through TestConnections: the vanilla mock refuses other mods' packets and stops the server",
+      "paths": [
+        "neoforge*/src/gametest/**/*.java",
+        "forge*/src/gametest/**/*.java"
+      ],
+      "patterns": [
+        "makeMockServerPlayerInLevel"
+      ]
+    },
+    {
+      "name": "no item stack made while a class loads: items have no data before a world is joined",
+      "paths": [
+        "common*/src/**/*.java",
+        "neoforge*/src/main/**/*.java",
+        "forge*/src/main/**/*.java"
+      ],
+      "patterns": [
+        "static final ItemStack \\w+ = (new ItemStack\\(|\\w+\\.\\w+\\.getDefaultInstance)"
+      ]
+    },
+    {
+      "name": "no machine-specific paths",
+      "paths": [
+        "**/*.java",
+        "**/*.kt",
+        "**/*.json",
+        "**/*.gradle",
+        "**/*.kts",
+        "**/*.properties"
+      ],
+      "patterns": [
+        "/Users/fiw\\b",
+        "/home/fiw\\b",
+        "C:\\\\\\\\Users\\\\\\\\"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:advanced_card"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    }
+  ],
+  "result": {
+    "id": "applied_synapse:range_card"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "com.fiw.synapse.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "plugin": "com.fiw.synapse.forge.integration.AdvancedAeMixins"
+}

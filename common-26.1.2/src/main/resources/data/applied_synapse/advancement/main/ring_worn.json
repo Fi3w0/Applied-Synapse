@@ -1,0 +1,25 @@
+{
+  "parent": "applied_synapse:main/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "applied_synapse:me_ring"
+    },
+    "title": {
+      "translate": "advancements.applied_synapse.ring_worn.title"
+    },
+    "description": {
+      "translate": "advancements.applied_synapse.ring_worn.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "ae2:block/interface",
+  "sheet": "applied_synapse:block/me_crafting_queue"
+ },
+ "elements": [
+  {
+   "from": [
+    3.5,
+    0,
+    3.5
+   ],
+   "to": [
+    12.5,
+    1,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      4.0,
+      5.25,
+      4.25
+     ],
+     "texture": "#sheet"
+    },
+    "south": {
+     "uv": [
+      3.0,
+      4.0,
+      5.25,
+      4.25
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      3.0,
+      4.0,
+      5.25,
+      4.25
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      3.0,
+      4.0,
+      5.25,
+      4.25
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      7.5,
+      4.0,
+      9.75,
+      6.25
+     ],
+     "texture": "#sheet"
+    },
+    "down": {
+     "uv": [
+      7.5,
+      4.0,
+      9.75,
+      6.25
+     ],
+     "texture": "#sheet",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

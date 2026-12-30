@@ -1,0 +1,20 @@
+{
+  "backgroundColor": "#131313",
+  "borderColor": [
+    "#383838",
+    "#383838",
+    "#242424",
+    "#242424"
+  ],
+  "normalColor": "#E0E0E0",
+  "infoColor": "#9BCFFF",
+  "titleColor": "#6CE1C4",
+  "successColor": "#6CE1C4",
+  "warningColor": "#E8B238",
+  "dangerColor": "#D0403A",
+  "failureColor": "#D0403A",
+  "bottomProgressNormalColor": "#38A590",
+  "bottomProgressFailureColor": "#D0403A",
+  "textShadow": true,
+  "itemAmountColor": "#9BCFFF"
+}

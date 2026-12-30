@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomatoes_on_rope",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomatoes_on_support",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_tomatoes",
+      "required": false
+    },
+    {
+      "id": "supplementaries:stick_tomatoes",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rope_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:stick_beans",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_crop_body",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_crop",
+      "required": false
+    }
+  ]
+}

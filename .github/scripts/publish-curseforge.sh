@@ -45,7 +45,7 @@ relations_for() {
       {slug:"applied-energistics-2", type:"requiredDependency"},
       if $loader != "fabric" and $game != "1.19.2" then {slug:"guideme", type:"requiredDependency"} else empty end,
       if $loader == "fabric" then {slug:"fabric-api", type:"requiredDependency"},
-        {slug:"forge-config-api-port-fabric", type:"requiredDependency"} else empty end
+        {slug:"forge-config-api-port", type:"requiredDependency"} else empty end
     ]'
 }
 

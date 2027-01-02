@@ -14,7 +14,7 @@ import appeng.client.gui.AEBaseScreen;
 @Mixin(AEBaseScreen.class)
 abstract class HelpTopicMixin {
 	@WrapOperation(remap = false, method = "getHelpTopic",
-			at = @At(value = "INVOKE", remap = true,
+			require = 0, at = @At(value = "INVOKE", remap = true,
 					target = "Lappeng/core/AppEng;makeId(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;"))
 	private ResourceLocation applied_synapse$ownPage(String page, Operation<ResourceLocation> original) {
 		return page.indexOf(':') >= 0 ? new ResourceLocation(page) : original.call(page);

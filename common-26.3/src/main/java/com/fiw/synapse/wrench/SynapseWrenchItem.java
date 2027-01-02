@@ -21,6 +21,7 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 /**
@@ -64,6 +65,14 @@ public final class SynapseWrenchItem extends Item {
 
 	private static boolean isToolEnchantment(Holder<Enchantment> enchantment) {
 		return enchantment.is(Enchantments.SILK_TOUCH) || enchantment.is(Enchantments.EFFICIENCY);
+	}
+
+	/** Brings a wrench's levels back under the limit. */
+	public static void limit(ItemStack stack) {
+		if (stack.getItem() instanceof SynapseWrenchItem && stack.isEnchanted()) {
+			EnchantmentHelper.updateEnchantments(stack, levels -> levels.keySet()
+					.forEach(enchantment -> levels.set(enchantment, limit(stack, enchantment, levels.getLevel(enchantment)))));
+		}
 	}
 
 	@Override

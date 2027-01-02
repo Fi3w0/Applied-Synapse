@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1] - Apotheosis startup crash
+
+### Fixed
+- The game crashed at startup with Apotheosis installed, and could with any other mod that
+  rewrites how the anvil reads enchantment levels.
+- On 1.19.2, 1.20.1 and 1.21.1, a mod that rewrites chat, scoreboard or guide-link drawing no
+  longer stops the game.
+- A Synapse Wrench that got Efficiency above 3 from another mod comes out of the anvil at 3.
+
 ## [1.0.0] - First release
 
 For Minecraft 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge, and 1.20.1 and 1.19.2 on Forge and Fabric.

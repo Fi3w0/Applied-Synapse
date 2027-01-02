@@ -24,6 +24,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -97,6 +98,15 @@ public class SynapseWrenchItem extends DiggerItem {
 	public static int limit(ItemStack stack, Enchantment enchantment, int level) {
 		return stack.getItem() instanceof SynapseWrenchItem && enchantment == Enchantments.BLOCK_EFFICIENCY
 				? Math.min(level, MOST_EFFICIENCY) : level;
+	}
+
+	/** Brings a wrench's levels back under the limit. */
+	public static void limit(ItemStack stack) {
+		if (stack.getItem() instanceof SynapseWrenchItem && stack.isEnchanted()) {
+			var levels = EnchantmentHelper.getEnchantments(stack);
+			levels.replaceAll((enchantment, level) -> limit(stack, enchantment, level));
+			EnchantmentHelper.setEnchantments(levels, stack);
+		}
 	}
 
 	@Override

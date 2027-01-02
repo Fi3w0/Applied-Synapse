@@ -48,7 +48,7 @@ public abstract class HudTextPlaceMixin {
 		return fromBottom == 0 ? y : Math.min(y, height - fromBottom);
 	}
 
-	@WrapOperation(method = "lambda$displayScoreboardSidebar$14", at = @At(value = "INVOKE",
+	@WrapOperation(method = "lambda$displayScoreboardSidebar$14", require = 0, at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"))
 	private void synapse$besideSidebar(GuiGraphics graphics, int left, int top, int right, int bottom,
 			int color, Operation<Void> draw) {

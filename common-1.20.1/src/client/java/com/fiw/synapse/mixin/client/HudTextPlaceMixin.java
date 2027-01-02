@@ -13,7 +13,7 @@ import net.minecraft.client.gui.GuiGraphics;
 /** The HUD learns where the scoreboard is. The item name and the message over the hotbar are moved by the loader. */
 @Mixin(Gui.class)
 public abstract class HudTextPlaceMixin {
-	@WrapOperation(method = "displayScoreboardSidebar", at = @At(value = "INVOKE",
+	@WrapOperation(method = "displayScoreboardSidebar", require = 0, at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"))
 	private void synapse$besideSidebar(GuiGraphics graphics, int left, int top, int right, int bottom,
 			int color, Operation<Void> draw) {

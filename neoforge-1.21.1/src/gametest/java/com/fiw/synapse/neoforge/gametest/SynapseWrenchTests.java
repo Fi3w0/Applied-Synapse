@@ -134,6 +134,11 @@ final class SynapseWrenchTests {
 		check(helper, anvil(helper, three, three.copy()).getEnchantmentLevel(efficiency) == 3, "3 and 3 give another level");
 		check(helper, anvil(helper, new ItemStack(Items.IRON_PICKAXE), book).getEnchantmentLevel(efficiency) == 5,
 				"a pickaxe is limited too");
+		ItemStack five = wrench();
+		five.enchant(efficiency, 5);
+		ItemStack unbreaking = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(helper.getLevel().registryAccess()
+				.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING), 1));
+		check(helper, anvil(helper, five, unbreaking).getEnchantmentLevel(efficiency) == 3, "a level another mod put on stays on");
 		int most = 0;
 		for (int cost = 1; cost <= 60; cost++) {
 			for (var offer : EnchantmentHelper.getAvailableEnchantmentResults(cost, wrench(), Stream.of(efficiency))) {

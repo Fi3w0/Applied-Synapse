@@ -13,7 +13,7 @@ import net.minecraft.client.gui.components.ChatComponent;
 /** The chat stands over the visor's health pane instead of covering it. Clicks on it move along. */
 @Mixin(ChatComponent.class)
 public abstract class ChatPlaceMixin {
-	@ModifyExpressionValue(method = { "screenToChatY", "handleChatQueueClicked" }, at = @At(value = "INVOKE",
+	@ModifyExpressionValue(method = { "screenToChatY", "handleChatQueueClicked" }, require = 0, at = @At(value = "INVOKE",
 			target = "Lcom/mojang/blaze3d/platform/Window;getGuiScaledHeight()I"))
 	private int synapse$overVisor(int screenHeight) {
 		return screenHeight - HudChat.lift();
